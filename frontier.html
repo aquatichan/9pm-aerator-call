@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alarm frontier · The 9pm Aerator Call</title>
+    <meta
+      name="description"
+      content="Missed low-oxygen nights versus false alarms: the verified operating point (S6: 227 missed, 390 false alarms), the missing coordinates for the other rules, and an illustrative threshold lab."
+    />
+    <meta name="theme-color" content="#0d1a24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body data-page="frontier">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="site-head"></header>
+    <main id="main" tabindex="-1">
+      <section class="page-head">
+        <div class="wrap">
+          <p class="kicker">THE ALARM FRONTIER</p>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">Every alarm setting buys one mistake with the other.</h1>
+              <p class="page-lede">
+                Lower the threshold and you catch more low-oxygen nights — and wake up for more false alarms.
+                The held-out record verifies one complete operating point (S6) and names the missing coordinates
+                for the rest. The threshold lab shows the mechanics on a clearly labeled synthetic demo set.
+              </p>
+            </div>
+            <p class="page-aside">
+              <strong>What is real here:</strong> sections 01 and 02 use only verified result numbers.
+              <strong>What is a demo:</strong> section 03 is an illustrative lab on synthetic nights, labeled on
+              every control and readout.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="step1-title">
+        <div class="wrap">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h2 class="section-title" id="step1-title">Set your priority for tonight</h2>
+            <p class="section-lede">
+              Pick the mistake you can least afford. The verdict names the rule the verified record supports,
+              what it costs, and which numbers are missing.
+            </p>
+          </div>
+          <div class="split">
+            <div id="priority-control"></div>
+            <div id="verdict" class="verdict-mount" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-2" id="verified" aria-labelledby="step2-title">
+        <div class="wrap">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h2 class="section-title" id="step2-title">The verified operating points</h2>
+            <p class="section-lede">
+              Figure 2 plots missed low-oxygen nights against false alarms. Only S6 has both coordinates in the
+              workspace, so it is the only point in the plane. Rules with one recorded coordinate sit on the
+              rails below. Nothing is interpolated or estimated.
+            </p>
+          </div>
+          <p class="active-rule" id="active-rule" aria-live="polite" aria-atomic="true"></p>
+          <div id="figure-2-mount"></div>
+          <div class="reset-row">
+            <button type="button" class="btn btn--ghost" id="reset-verified">Reset to verified point</button>
+            <p>Clears your priority and the demo lab, then returns to S6’s verified point: 227 missed low-oxygen nights and 390 false alarms out of 6,387 test nights.</p>
+          </div>
+          <p class="visually-hidden" id="reset-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section" id="lab" aria-labelledby="step3-title">
+        <div class="wrap">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h2 class="section-title" id="step3-title">Threshold mechanics — illustrative lab</h2>
+            <p class="section-lede">
+              The record in this workspace does not include threshold sweeps for the real rules, so this section
+              does not invent them. Instead, it uses 100 synthetic demo nights to show exactly how one alarm
+              threshold trades missed low nights for false alarms — and what your priority does to the setting.
+            </p>
+          </div>
+          <div id="lab-mount"></div>
+        </div>
+      </section>
+
+      <section class="section band-ink" aria-labelledby="missing-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">WHAT WOULD COMPLETE THE PICTURE</p>
+            <h2 class="section-title" id="missing-title">Four gaps keep this from being a full frontier.</h2>
+            <p class="section-lede">
+              Each gap is shown as missing, not filled with a guess. They are listed here so the record can be
+              completed from the source files without rewriting any claim on this site.
+            </p>
+          </div>
+          <div class="missing-grid">
+            <div class="missing-card">
+              <h3>1 · False-alarm counts for physics and last night’s minimum</h3>
+              <p>The record verifies missed nights (352 and 276) but not false alarms, so neither rule can be placed in the plane.</p>
+            </div>
+            <div class="missing-card">
+              <h3>2 · Missed nights for the comparison rule</h3>
+              <p>Its 262 false alarms are 128 fewer than S6’s 390, but without its missed-night count the quiet cannot be priced in safety. Its name and definition also need confirmation.</p>
+            </div>
+            <div class="missing-card">
+              <h3>3 · Operating thresholds and the low-oxygen cutoff</h3>
+              <p>The counts and decisions belong to the project-record thresholds. The numeric alarm cutoffs and the low-oxygen cutoff are not in the workspace.</p>
+            </div>
+            <div class="missing-card">
+              <h3>4 · The sensitivity table (k, R, history, cooling, altitude)</h3>
+              <p>The record names five sensitivity dimensions. Their values, ranges, and effects must be copied from the source table; they are not estimated here.</p>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 22px">
+            <a class="btn btn--lamp" href="./rules.html#part-7">Open the sensitivity appendix structure</a>
+            <a class="btn btn--ghost" href="./evidence.html">See the held-out proof</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" id="site-foot"></footer>
+    <script type="module" src="/src/pages/frontier.ts"></script>
+  </body>
+</html>

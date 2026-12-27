@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidence · The 9pm Aerator Call</title>
+    <meta
+      name="description"
+      content="The held-out test: 112 USGS sites, 56/56 split, 6,387 test nights in 2024 at unseen sites. MAE by rule, the reported interval, and missed low-oxygen nights versus false alarms."
+    />
+    <meta name="theme-color" content="#0d1a24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body data-page="evidence">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="site-head"></header>
+    <main id="main" tabindex="-1">
+      <section class="page-head">
+        <div class="wrap">
+          <p class="kicker">THE PROOF</p>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">The test: 6,387 nights the rules never saw.</h1>
+              <p class="page-lede">
+                The 112 USGS monitoring sites were split 56/56. Every result here comes from 2024 nights at the
+                56 held-out sites, scored on the same nights for every rule.
+              </p>
+            </div>
+            <p class="page-aside">
+              <strong>Evidence level:</strong> real held-out USGS data, aggregate results only. Row-level test
+              nights, site names, and source tables are not in this workspace.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="design-title">
+        <div class="wrap">
+          <h2 class="section-title" id="design-title">Held-out by site: 112 sites, split 56/56, 6,387 test nights.</h2>
+          <p class="section-lede" style="margin-bottom: 18px">
+            Fifty-six sites were used for development and 56 unseen sites were held out for testing. The test
+            years are 2024. A rule that memorized a development site gets no credit here.
+          </p>
+          <div class="stat-strip" id="design-strip"></div>
+          <p class="page-aside">
+            <strong>Not recorded in the workspace:</strong> whether the evaluation plan was preregistered, the
+            numeric low-oxygen cutoff, each rule’s alarm threshold, and the split procedure. This page calls the
+            design held-out and does not claim preregistration.
+          </p>
+        </div>
+      </section>
+
+      <section class="section band-2" aria-labelledby="error-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">RESULT 1 · FORECAST ERROR</p>
+            <h2 class="section-title" id="error-title">The physics model beats current practice — and loses to last night’s minimum.</h2>
+            <p class="section-lede">
+              MAE is the average absolute gap between the predicted and observed overnight low, in mg/L. Lower
+              is better. Bars start at zero. The comparison that keeps this entry honest is the one where our
+              model loses.
+            </p>
+          </div>
+          <div id="figure-1-mount"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="counts-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">RESULT 2 · DECISION COUNTS</p>
+            <h2 class="section-title" id="counts-title">MAE alone would end the story early. Missed nights and false alarms change the call.</h2>
+            <p class="section-lede">
+              On the same 6,387 test nights, the rule with the best MAE is not the rule that caught the most
+              low-oxygen nights. S6 missed the fewest recorded low nights and raised the most recorded false
+              alarms. Each rule is missing at least one number, and the chart leaves those slots empty.
+            </p>
+          </div>
+          <div id="figure-counts-mount"></div>
+          <div class="btn-row" style="margin-top: 18px">
+            <a class="btn" href="./frontier.html">Open Figure 2: operating points and threshold lab</a>
+            <a class="btn btn--ghost" href="./decision.html">Compare all rules side by side</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-2" aria-labelledby="scope-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">SCOPE OF THE CLAIM</p>
+            <h2 class="section-title" id="scope-title">What this test does — and does not — establish.</h2>
+          </div>
+          <div class="two-col">
+            <div class="panel panel--does">
+              <h3>What it establishes</h3>
+              <ul>
+                <li>On the same 6,387 held-out test nights at 56 unseen sites, the physics model’s MAE (0.539 mg/L) is 64% lower than two-point current practice (1.499 mg/L).</li>
+                <li>Last night’s minimum has the lowest recorded MAE, 0.508 mg/L; the physics model is 6.1% worse, with a reported interval of −13.9% to +1.3% that includes zero.</li>
+                <li>At the project-record thresholds, S6 missed 227 low-oxygen nights with 390 false alarms; last night’s minimum missed 276; the physics model missed 352; the comparison rule in the project record recorded 262 false alarms.</li>
+                <li>Each priority leads to a different rule or a different cost, so the choice belongs in a decision table, not a single leaderboard.</li>
+              </ul>
+            </div>
+            <div class="panel panel--doesnt">
+              <h3>What it does not establish</h3>
+              <ul>
+                <li>Performance on aquaculture ponds, fish health, or the dollar value of energy and labor. No pond outcomes, fish losses, or cost figures are in the workspace.</li>
+                <li>No claim about 2025 or other years: the proof covers 2024 test nights only, and no 2025 data was used.</li>
+                <li>A complete scorecard: false-alarm counts for physics, last night’s minimum, and two-point practice are not in the workspace; missed nights for the comparison rule and MAEs for S6 and the comparison rule are not either.</li>
+                <li>Sensitivity results: the table over k, R, history, cooling, and altitude is not in the workspace, so no sensitivity numbers are claimed.</li>
+                <li>The numeric low-oxygen cutoff and alarm thresholds, or whether the plan was preregistered.</li>
+                <li>That managers trust or use the rule: there was no field trial, deployment, or user testing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-ink" aria-labelledby="next-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">KEEP GOING</p>
+            <h2 class="section-title" id="next-title">From the proof to the 9pm call.</h2>
+          </div>
+          <div class="next-row">
+            <div class="next-card">
+              <p class="nc-k">Trade-off</p>
+              <h3>Test the alarm threshold</h3>
+              <p>See the verified operating point, the missing coordinates, and an illustrative threshold lab. <a href="./frontier.html">Open the Frontier</a></p>
+            </div>
+            <div class="next-card">
+              <p class="nc-k">Choice</p>
+              <h3>Compare the rules</h3>
+              <p>Five rules on MAE, missed nights, false alarms, data needs, complexity, and failure modes. <a href="./decision.html">Open the decision table</a></p>
+            </div>
+            <div class="next-card">
+              <p class="nc-k">Mechanism</p>
+              <h3>Read the write-up</h3>
+              <p>Oxygen-budget formulation, assumptions, why persistence is hard to beat, sensitivity structure, and limits. <a href="./rules.html">Read the write-up</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" id="site-foot"></footer>
+    <script type="module" src="/src/pages/evidence.ts"></script>
+  </body>
+</html>

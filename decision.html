@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decision table · The 9pm Aerator Call</title>
+    <meta
+      name="description"
+      content="Which rule for which manager: physics model, last night's minimum, two-point current practice, S6, and the comparison rule on MAE, missed low-oxygen nights, false alarms, data needs, complexity, and failure modes."
+    />
+    <meta name="theme-color" content="#0d1a24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body data-page="decision">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="site-head"></header>
+    <main id="main" tabindex="-1">
+      <section class="page-head">
+        <div class="wrap">
+          <p class="kicker">THE DECISION TABLE</p>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">Which rule for which manager.</h1>
+              <p class="page-lede">
+                No rule wins everything. Pick what you can least afford to get wrong tonight, and the table
+                marks the rule the verified record supports — and what that choice costs.
+              </p>
+            </div>
+            <p class="page-aside">
+              <strong>Three different leaders:</strong> lowest MAE is last night’s minimum (0.508 mg/L); fewest
+              missed low-oxygen nights is S6 (227 of 6,387); fewest recorded false alarms is the comparison rule
+              (262). No rule has all three numbers in the workspace.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="pick-title">
+        <div class="wrap">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h2 class="section-title" id="pick-title">Pick your priority, then read across</h2>
+            <p class="section-lede">
+              The highlighted column (or card on a phone) is the rule the verified record points to for your
+              choice. It is not a universal winner: read its cost in the same table.
+            </p>
+          </div>
+          <div class="split">
+            <div id="priority-control"></div>
+            <div id="verdict" class="verdict-mount" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="table-title">
+        <div class="wrap">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h2 class="section-title" id="table-title">Five rules, one table</h2>
+            <p class="section-lede">
+              Counts share one denominator: 6,387 held-out test nights in 2024 at 56 unseen USGS sites. “Not in
+              workspace” means the verified fact record does not supply the value; it is not estimated.
+            </p>
+          </div>
+          <p class="active-rule" id="dt-note" aria-live="polite" aria-atomic="true"></p>
+          <div id="decision-table-mount"></div>
+        </div>
+      </section>
+
+      <section class="section band-2" aria-labelledby="read-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">READ THE TABLE LIKE A MANAGER</p>
+            <h2 class="section-title" id="read-title">Three ways to read the same record.</h2>
+          </div>
+          <div class="callout callout--honest">
+            <h3>If average error is your only worry</h3>
+            <p>
+              Last night’s minimum has the lowest recorded MAE: 0.508 mg/L. The physics model is 6.1% worse
+              (0.539 mg/L; reported interval −13.9% to +1.3%), and two-point current practice is far behind at
+              1.499 mg/L — 64% higher error than the physics model. Persistence needs one number and no model.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>If a missed low-oxygen night is the nightmare</h3>
+            <p>
+              S6 missed 227 low-oxygen nights out of 6,387 test nights — 49 fewer than last night’s minimum (276)
+              and 125 fewer than the physics model (352). Its cost is alarm fatigue: 390 false alarms, 128 more
+              than the 262 recorded for the comparison rule in the project record.
+            </p>
+          </div>
+          <div class="callout callout--warn">
+            <h3>If alarm fatigue is the limit</h3>
+            <p>
+              The comparison rule in the project record has the fewest recorded false alarms: 262, which is 128
+              fewer than S6’s 390. But its missed-night count and its own definition are not in the workspace,
+              so the record cannot yet say what that quieter alarm costs in safety. Confirm the rule’s identity
+              and counts before relying on it.
+            </p>
+          </div>
+          <div class="btn-row" style="margin-top: 20px">
+            <a class="btn" href="./frontier.html">See the operating points and threshold lab</a>
+            <a class="btn btn--ghost" href="./evidence.html">Check the proof</a>
+            <a class="btn btn--ghost" href="./rules.html">Read the modeling write-up</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" id="site-foot"></footer>
+    <script type="module" src="/src/pages/decision.ts"></script>
+  </body>
+</html>

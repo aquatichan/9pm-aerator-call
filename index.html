@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Run the aerator tonight? · The 9pm Aerator Call</title>
+    <meta
+      name="description"
+      content="At 9pm, which overnight oxygen rule should a pond manager trust? On 6,387 unseen USGS test nights, the physics model cuts error 64% vs two-point current practice but loses 6.1% to last night's minimum. See when each rule wins and what alarm fatigue costs."
+    />
+    <meta name="theme-color" content="#0d1a24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="site-head"></header>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">9:00 PM · ONE DECISION</p>
+            <h1 class="hero-title" id="hero-title">Run the aerator tonight?</h1>
+            <p class="hero-lede">
+              A pond manager has one call at 9pm: will oxygen fall too low before dawn? We tested three
+              decision rules on 6,387 unseen test nights to show which one deserves the call — and what
+              each choice costs.
+            </p>
+            <div id="proof"></div>
+            <div class="hero-decision">
+              <div id="priority-control"></div>
+              <div id="verdict" class="verdict-mount" aria-live="polite" aria-atomic="true" style="margin-top: 12px"></div>
+            </div>
+            <div class="hero-cta">
+              <a class="btn btn--lamp" href="./frontier.html">Open the alarm frontier</a>
+              <a class="btn btn--ghost" href="./evidence.html">See the held-out proof</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="curve-card">
+              <div class="curve-canvas" id="hero-curve"></div>
+              <div class="curve-bar">
+                <button type="button" class="btn-ink" id="trace-btn">Play the night</button>
+                <p class="curve-status" id="trace-status">Trace the illustrative night from 9pm to 6am.</p>
+              </div>
+              <p class="curve-cap">
+                <strong>Illustrative night — not a USGS record.</strong> Synthetic curve drawn to show the 9pm
+                decision. Axis values and the 3.0 mg/L example line are illustrative, not USGS measurements and
+                not the project’s low-oxygen definition.
+              </p>
+              <ol class="curve-notes" aria-label="What the illustrative curve shows">
+                <li><span class="cn-time">9:00 PM</span><span>You have one oxygen reading and one decision.</span></li>
+                <li><span class="cn-time">Overnight</span><span>Respiration uses oxygen faster than reaeration replaces it.</span></li>
+                <li><span class="cn-time">Dawn</span><span>The low decides whether the night counts as a miss.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="rules-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">FOUR RULES · ONE NIGHT</p>
+            <h2 class="section-title" id="rules-title">Three rules predict the dawn low. A fourth counts what catching it costs.</h2>
+            <p class="section-lede">
+              The held-out error test compares the physics model, last night’s minimum, and two-point current
+              practice. S6 joins the decision table on missed nights and false alarms. Values the record does
+              not supply are marked “Not in workspace” — never estimated.
+            </p>
+          </div>
+          <div class="rules-overview" id="rules-overview"></div>
+        </div>
+      </section>
+
+      <section class="section band-2" aria-labelledby="callsheet-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">THE DECISION TABLE IN ONE VIEW</p>
+            <h2 class="section-title" id="callsheet-title">When each rule wins — and what it costs.</h2>
+            <p class="section-lede">
+              No rule wins on every recorded measure. Each priority points to a different leader, and each
+              leader has a price or a missing number. Open a priority to see the operating points and test the
+              threshold mechanics.
+            </p>
+          </div>
+          <div class="callsheet" id="callsheet"></div>
+          <div class="btn-row" style="margin-top: 18px">
+            <a class="btn" href="./decision.html">Open the full decision table</a>
+            <a class="btn btn--ghost" href="./frontier.html">Test the alarm threshold</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-ink" aria-labelledby="boundary-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">THE HONEST BOUNDARY</p>
+            <h2 class="section-title" id="boundary-title">A held-out test on USGS rivers and lakes — not a pond product.</h2>
+          </div>
+          <ul class="quiet-list">
+            <li><strong>Not ponds.</strong> The 112 sites are USGS rivers, lakes, or monitoring sites, not aquaculture ponds. Nothing here is pond validation.</li>
+            <li><strong>Not today.</strong> The proof covers 6,387 held-out test nights in 2024 at 56 unseen sites. It is a historical backtest, not a live forecast, and it does not touch 2025.</li>
+            <li><strong>Not a controller.</strong> There are no live sensors, no weather API, no automated aerator control, and no fish-health diagnosis.</li>
+            <li><strong>Not a leaderboard.</strong> Every rule has at least one missing count in the workspace. The site shows the gaps instead of filling them.</li>
+          </ul>
+          <div class="btn-row" style="margin-top: 22px">
+            <a class="btn btn--lamp" href="./rules.html">Read the write-up and limits</a>
+            <a class="btn btn--ghost" href="./evidence.html">Check the evidence</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" id="site-foot"></footer>
+    <script type="module" src="/src/pages/home.ts"></script>
+  </body>
+</html>

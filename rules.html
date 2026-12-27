@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Write-up and limits · The 9pm Aerator Call</title>
+    <meta
+      name="description"
+      content="Full modeling write-up: decision framing, variables and units, oxygen-budget formulation, rule definitions, held-out test design, results, sensitivity appendix structure, why persistence is hard to beat, limitations, and AI-use disclosure."
+    />
+    <meta name="theme-color" content="#0d1a24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body data-page="rules">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="site-head"></header>
+    <main id="main" tabindex="-1">
+      <section class="page-head">
+        <div class="wrap">
+          <p class="kicker">MODELING WRITE-UP</p>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">How the rules work — and where they break.</h1>
+              <p class="page-lede">
+                The full write-up: formulation, rules, held-out test, results, sensitivity structure, why
+                persistence is hard to beat, and responsible use.
+              </p>
+            </div>
+            <p class="page-aside">
+              <strong>Sources of truth:</strong> every number comes from the verified fact card or is a
+              transparent arithmetic restatement. Values the record does not supply are marked “Not in
+              workspace,” never estimated. Reading time is about 9 minutes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="wrap writeup-grid">
+          <nav class="toc" aria-label="Contents">
+            <p class="toc-title">Contents</p>
+            <ol id="toc-list"></ol>
+          </nav>
+          <article class="prose" id="writeup"></article>
+        </div>
+      </section>
+
+      <section class="section band-2 section--tight" aria-labelledby="writeup-next">
+        <div class="wrap">
+          <h2 class="section-title" id="writeup-next">Put the write-up to work.</h2>
+          <div class="writeup-cta">
+            <a class="btn" href="./decision.html">Open the decision table</a>
+            <a class="btn btn--ghost" href="./frontier.html">Test the alarm threshold</a>
+            <a class="btn btn--ghost" href="./evidence.html">See the held-out figures</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" id="site-foot"></footer>
+    <script type="module" src="/src/pages/rules.ts"></script>
+  </body>
+</html>
