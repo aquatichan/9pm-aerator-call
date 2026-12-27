@@ -1,0 +1,2198 @@
+{
+  "ranAt": "2026-12-27T05:01:41.635Z",
+  "total": 365,
+  "passed": 365,
+  "failed": 0,
+  "results": [
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: exactly one h1",
+      "status": "PASS",
+      "detail": "Run the aerator tonight?"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":\"page\",\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Play the night\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: every table has a caption",
+      "status": "PASS",
+      "detail": "0/0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/home: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: exactly one h1",
+      "status": "PASS",
+      "detail": "Every alarm setting buys one mistake with the other."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":\"page\",\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"range\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Reset to verified point\",\"Use suggested threshold\",\"Reset lab\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/frontier: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: exactly one h1",
+      "status": "PASS",
+      "detail": "Which rule for which manager."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":\"page\",\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: every table has a caption",
+      "status": "PASS",
+      "detail": "0/1"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/decision: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: exactly one h1",
+      "status": "PASS",
+      "detail": "The test: 6,387 nights the rules never saw."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":\"page\",\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/evidence: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: exactly one h1",
+      "status": "PASS",
+      "detail": "How the rules work — and where they break."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":\"page\",\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: every table has a caption",
+      "status": "PASS",
+      "detail": "0/7"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "desktop/rules: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: exactly one h1",
+      "status": "PASS",
+      "detail": "Run the aerator tonight?"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":\"page\",\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Play the night\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: every table has a caption",
+      "status": "PASS",
+      "detail": "0/0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/home: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: exactly one h1",
+      "status": "PASS",
+      "detail": "Every alarm setting buys one mistake with the other."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":\"page\",\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"range\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Reset to verified point\",\"Use suggested threshold\",\"Reset lab\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/frontier: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: exactly one h1",
+      "status": "PASS",
+      "detail": "Which rule for which manager."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":\"page\",\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: every table has a caption",
+      "status": "PASS",
+      "detail": "0/1"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/decision: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: exactly one h1",
+      "status": "PASS",
+      "detail": "The test: 6,387 nights the rules never saw."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":\"page\",\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/evidence: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: exactly one h1",
+      "status": "PASS",
+      "detail": "How the rules work — and where they break."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":\"page\",\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: every table has a caption",
+      "status": "PASS",
+      "detail": "0/7"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "tablet/rules: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: exactly one h1",
+      "status": "PASS",
+      "detail": "Run the aerator tonight?"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":\"page\",\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Play the night\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: every table has a caption",
+      "status": "PASS",
+      "detail": "0/0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/home: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: exactly one h1",
+      "status": "PASS",
+      "detail": "Every alarm setting buys one mistake with the other."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":\"page\",\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"range\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Reset to verified point\",\"Use suggested threshold\",\"Reset lab\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/frontier: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: exactly one h1",
+      "status": "PASS",
+      "detail": "Which rule for which manager."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":\"page\",\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: every table has a caption",
+      "status": "PASS",
+      "detail": "0/1"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/decision: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: exactly one h1",
+      "status": "PASS",
+      "detail": "The test: 6,387 nights the rules never saw."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":\"page\",\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/evidence: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: exactly one h1",
+      "status": "PASS",
+      "detail": "How the rules work — and where they break."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":\"page\",\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: every table has a caption",
+      "status": "PASS",
+      "detail": "0/7"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "mobile/rules: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: exactly one h1",
+      "status": "PASS",
+      "detail": "Run the aerator tonight?"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":\"page\",\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Play the night\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: every table has a caption",
+      "status": "PASS",
+      "detail": "0/0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/home: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: exactly one h1",
+      "status": "PASS",
+      "detail": "Every alarm setting buys one mistake with the other."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":\"page\",\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"range\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\",\"Reset to verified point\",\"Use suggested threshold\",\"Reset lab\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/frontier: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: exactly one h1",
+      "status": "PASS",
+      "detail": "Which rule for which manager."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":\"page\",\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: every input has a label",
+      "status": "PASS",
+      "detail": "[{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true},{\"type\":\"radio\",\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: every button has a text name",
+      "status": "PASS",
+      "detail": "[\"Clear priority\"]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: every table has a caption",
+      "status": "PASS",
+      "detail": "0/1"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/decision: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: exactly one h1",
+      "status": "PASS",
+      "detail": "The test: 6,387 nights the rules never saw."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":\"page\",\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":null,\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true},{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: every table has a caption",
+      "status": "PASS",
+      "detail": "0/2"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/evidence: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: no console or page errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: no external requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: no failed requests",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: exactly one h1",
+      "status": "PASS",
+      "detail": "How the rules work — and where they break."
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: no duplicate ids",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: 5 primary nav links + aria-current",
+      "status": "PASS",
+      "detail": "[{\"text\":\"Tonight\",\"current\":null,\"href\":\"./\"},{\"text\":\"Frontier\",\"current\":null,\"href\":\"./frontier.html\"},{\"text\":\"Decision table\",\"current\":null,\"href\":\"./decision.html\"},{\"text\":\"Evidence\",\"current\":null,\"href\":\"./evidence.html\"},{\"text\":\"Write-up\",\"current\":\"page\",\"href\":\"./rules.html\"}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: every input has a label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: every button has a text name",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: no empty or '#' links",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: every role=img SVG has a resolving label",
+      "status": "PASS",
+      "detail": "[{\"labelled\":true},{\"labelled\":true}]"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: every table has a caption",
+      "status": "PASS",
+      "detail": "0/7"
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: lang=en, skip link, main landmark",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "load, console, layout, semantics (1440 / 768 / 390 / 375)",
+      "name": "small/rules: chart text stays inside every visible SVG viewBox",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: h1 asks the user decision",
+      "status": "PASS",
+      "detail": "Run the aerator tonight?"
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: names the user and decision",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: 64% stat with named baseline",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: denominator + sample in the same proof block",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: honest persistence loss with interval adjacent",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: three priority choices above the fold",
+      "status": "PASS",
+      "detail": "{\"top\":580.21875,\"bottom\":844.53125}"
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: proof block above the fold",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "home: verdict begins within the first screen (1440×900)",
+      "status": "PASS",
+      "detail": "{\"top\":856.53125,\"bottom\":1181.828125}"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: clicking \"Avoid missed low nights\" checks it",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: verdict updates to S6 + cost",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: priority saved to storage",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: Clear priority returns to the designed empty state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: keyboard selects a priority (Space)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: arrow key moves to the next priority",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: keyboard focus ring is visible on the selected option after keyboard use",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: trace starts and announces a time + reading",
+      "status": "PASS",
+      "detail": "9:50 PM · 7.2 mg/L — above the example low-oxygen line · illustrative"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: trace button becomes Pause while playing",
+      "status": "PASS",
+      "detail": "Pause the night"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: trace finishes at 6:00 AM and offers Replay",
+      "status": "PASS",
+      "detail": "6:00 AM · 2.7 mg/L — below the example low-oxygen line · illustrative / Replay the night"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: trace dot is visible after tracing",
+      "status": "PASS",
+      "detail": "[\"1\",\"1\"]"
+    },
+    {
+      "group": "reduced motion + blocked storage fallbacks",
+      "name": "reduced motion: Play jumps straight to the final 6:00 AM state",
+      "status": "PASS",
+      "detail": "6:00 AM · 2.7 mg/L — below the example low-oxygen line · illustrative / Replay the night"
+    },
+    {
+      "group": "reduced motion + blocked storage fallbacks",
+      "name": "blocked storage: page still loads without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "reduced motion + blocked storage fallbacks",
+      "name": "blocked storage: priority control still updates the verdict",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier neutral: verdict is the designed empty state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier neutral: active-rule line names S6 as reference point",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier neutral: Figure 2 highlights S6 row",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier neutral: lab starts at 50 (balanced suggestion)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier false-alarms: verdict names comparison rule + missing safety side",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier false-alarms: active-rule line is a partial fit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier false-alarms: Figure 2 highlights the comparison-rule row",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier false-alarms: lab suggestion jumps to threshold 90 (18 missed, 0 false alarms)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier false-alarms: synced table highlights row 90",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier false-alarms: URL deep link updated",
+      "status": "PASS",
+      "detail": "?priority=false-alarms"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier misses: suggestion is threshold 22 (1 missed, 22 false alarms)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier misses: active-rule line marks S6 as fitting the priority",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier misses: Figure 2 highlight returns to S6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: ArrowLeft lowers threshold to 21",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: numeric readout and counts update together",
+      "status": "PASS",
+      "detail": "1/22"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: synced table row follows the slider",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: custom-setting status appears",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: aria-valuetext carries counts",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: illustrative labels remain visible after interaction",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: visible focus ring after keyboard use",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: Home key jumps to 0 (alarm on every demo night)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: threshold 0 counts are exact (0 missed, 20 caught, 80 false alarms, 0 quiet)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: table current row is 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: \"Use suggested threshold\" restores 22 and disables itself",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier reset: verdict returns to neutral",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier reset: active rule returns to S6 verified reference point",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier reset: lab returns to threshold 50 and storage/URL clear",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier reset: status announces the verified point and focus moves to Figure 2 heading",
+      "status": "PASS",
+      "detail": "Reset to the verified point: priority cleared, demo lab reset. Showing S6: 227 missed low-oxygen nights and 390 false alarms out of 6,387 test nights. / focus=true"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier figure: data table opens and has 5 rows + 5 missing cells",
+      "status": "PASS",
+      "detail": "{\"open\":true,\"rows\":5,\"missing\":5,\"text\":\"\"}"
+    },
+    {
+      "group": "deep links",
+      "name": "deep link /frontier.html?priority=false-alarms selects the radio, verdict and lab",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "deep links",
+      "name": "deep link /decision.html?priority=balance selects balance and highlights S6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "deep links",
+      "name": "home ignores/rejects priority params by design (carries only saved choice)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "deep links",
+      "name": "invalid priority param falls back to neutral",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision desktop: table visible, cards hidden",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision: five rule columns in fixed order",
+      "status": "PASS",
+      "detail": "[\"physics\",\"persistence\",\"currentPractice\",\"s6\",\"comparison\"]"
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision: 8 criteria rows, 5 cards, 7 missing cells in table and cards",
+      "status": "PASS",
+      "detail": "{\"tableVisible\":true,\"cardsVisible\":false,\"colHeads\":[\"physics\",\"persistence\",\"currentPractice\",\"s6\",\"comparison\"],\"rows\":8,\"missingCells\":7,\"missingCardRows\":7,\"cards\":5,\"highlight\":\"none\",\"note\":\"No priority setAll five rules are shown equally. Pick a priority above to mark the rule the verified record supports for that choice — and read its cost.\",\"tableScroll\":0}"
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision: neutral highlight and note before choosing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision desktop: table fits without horizontal scroll at 1440",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision misses: S6 column highlighted with visible text tag",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision misses: note explains the cost",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision misses: URL updated",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision false-alarms: comparison column highlighted as a partial fit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision false-alarms: note states safety side unverified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision: Clear priority returns to neutral",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision: all in-page links are real targets",
+      "status": "PASS",
+      "detail": "./frontier.html, ./evidence.html, ./rules.html"
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision mobile: stacked cards replace the wide table",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision mobile: no horizontal scrolling",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision mobile: highlighted card shows the fits tag",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision mobile: cards span the content width",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: Figure 1 + decision counts rendered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: wide layouts at 1440, no narrow duplicates exposed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: design strip reads 112, 56/56, 6,387, 56",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: all verified values present and named",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: no forbidden claim in visible text",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: every figure has a caption and an \"In words\" summary",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence: Figure 1 data table opens with units and 3 rules",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence mobile: narrow chart layouts shown, wide hidden",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "evidence mobile: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: 10 headed sections with ids",
+      "status": "PASS",
+      "detail": "[\"part-1\",\"part-2\",\"part-3\",\"part-4\",\"part-5\",\"part-6\",\"part-7\",\"part-8\",\"part-9\",\"part-10\"]"
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: TOC has 10 links matching every heading id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: Figure 3 mounted inside the sensitivity section",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: every rendered markdown table is wrapped in a scroll region",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: oxygen-budget formula rendered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: sensitivity dimensions + 3 open items + AI disclosure present",
+      "status": "PASS",
+      "detail": "openItems=3"
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: clicking a TOC link updates the hash to the section",
+      "status": "PASS",
+      "detail": "#part-7"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "keyboard: first Tab lands on the skip link",
+      "status": "PASS",
+      "detail": "{\"cls\":\"skip-link\",\"text\":\"Skip to content\"}"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "keyboard: Enter on skip link moves focus to main",
+      "status": "PASS",
+      "detail": "main"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "keyboard: tab order reaches nav, priority radios, links and trace button",
+      "status": "PASS",
+      "detail": "a > a > a > a > a > a > a > input[radio] > button[button] > a > a > button#trace-btn[button] > a > a"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "touch: nav links, buttons and priority options are at least 40px tall",
+      "status": "PASS",
+      "detail": "{\"nav\":[44,44,44,44,44],\"buttons\":[44,46,46,46],\"options\":[84.328125,84.328125,84.328125],\"range\":[]}"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "touch: frontier slider and lab buttons are usable targets (slider ≥ 24px, buttons ≥ 40px)",
+      "status": "PASS",
+      "detail": "{\"range\":44,\"snap\":42,\"reset\":42,\"overflow\":0}"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "touch: frontier has no horizontal overflow at 390px",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "group": "keyboard, skip link, touch targets, internal links",
+      "name": "links: all 8 unique internal targets resolve (200)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "claim scan in rendered text",
+      "name": "claims: no forbidden or hype phrase in rendered text of any page",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

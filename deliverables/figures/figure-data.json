@@ -1,0 +1,190 @@
+[
+  {
+    "id": "figure-1",
+    "title": "Physics cuts error 64% vs current practice — last night’s minimum still has the lowest MAE.",
+    "subtitle": "Mean absolute error (MAE) by rule on the same held-out test nights. Lower is better.",
+    "evidence": "Real held-out USGS data · 6,387 test nights · 56 unseen sites · 2024",
+    "caption": "Bars start at zero. MAE is the average absolute gap between the predicted and observed low, in mg/L. Denominator: 6,387 unseen test nights at 56 held-out USGS sites (2024). Physics vs current practice: 64% lower error. Physics vs last night’s minimum: 6.1% worse; the reported interval (−13.9% to +1.3%) includes zero. The fact record does not state the interval’s confidence level or centering, so it is shown exactly as recorded.",
+    "inWords": "On 6,387 held-out test nights at 56 unseen USGS sites, the physics model’s MAE was 0.539 mg/L: 64% lower than two-point current practice (1.499 mg/L) but 6.1% worse than last night’s minimum (0.508 mg/L). The reported interval for the physics-vs-persistence comparison is −13.9% to +1.3%, which includes zero.",
+    "dataTable": {
+      "caption": "Figure 1 data: MAE by rule and comparison with the physics model",
+      "head": [
+        "Rule",
+        "MAE (mg/L)",
+        "Physics model vs this rule"
+      ],
+      "rows": [
+        [
+          "Physics model",
+          "0.539",
+          "Reference"
+        ],
+        [
+          "Last night’s minimum (persistence)",
+          "0.508",
+          "6.1% worse for the physics model (reported interval −13.9% to +1.3%, includes zero)"
+        ],
+        [
+          "Two-point current practice",
+          "1.499",
+          "64% lower error for the physics model"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "figure-2",
+    "title": "Missed nights and false alarms: one complete operating point in the record.",
+    "subtitle": "Both axes count nights out of 6,387 held-out test nights. Lower-left is better on both. Missing coordinates are shown as missing, never estimated.",
+    "evidence": "Real held-out USGS data · 6,387 test nights · 56 unseen sites · 2024",
+    "caption": "S6 is the only rule with both counts in the workspace: 227 missed low-oxygen nights and 390 false alarms, at the project-record threshold (numeric cutoff not in workspace). The other rules have one or zero coordinates recorded, shown on the rails below the plane. No interpolation is drawn through them. Counts are not rates among low-oxygen nights: the number of low-oxygen test nights is not in the workspace.",
+    "inWords": "Out of 6,387 held-out test nights, S6 recorded the fewest missed low-oxygen nights among recorded rules (227) and 390 false alarms. Last night’s minimum missed 276 and the physics model missed 352. The comparison rule in the project record had 262 false alarms, 128 fewer than S6, but its missed-night count is not in the workspace. No other false-alarm counts are in the workspace.",
+    "dataTable": {
+      "caption": "Figure 2 data: decision counts out of 6,387 test nights",
+      "head": [
+        "Rule",
+        "Missed low-oxygen nights",
+        "False alarms",
+        "Recorded evidence"
+      ],
+      "rows": [
+        [
+          "S6 rule",
+          "227",
+          "390",
+          "Both counts verified (project record)"
+        ],
+        [
+          "Last night’s minimum (persistence)",
+          "276",
+          "Not in workspace",
+          "Missed nights only"
+        ],
+        [
+          "Physics model",
+          "352",
+          "Not in workspace",
+          "Missed nights only"
+        ],
+        [
+          "Comparison rule (project record)",
+          "Not in workspace",
+          "262",
+          "False alarms only; rule name unverified"
+        ],
+        [
+          "Two-point current practice",
+          "Not in workspace",
+          "Not in workspace",
+          "MAE 1.499 mg/L only"
+        ]
+      ],
+      "rowRules": [
+        "s6",
+        "persistence",
+        "physics",
+        "comparison",
+        "currentPractice"
+      ]
+    }
+  },
+  {
+    "id": "figure-3",
+    "title": "Sensitivity: five dimensions are named, but no values are in the workspace.",
+    "subtitle": "This is the structure for the sensitivity appendix over k, R, history, cooling and altitude. It shows no results because the source table is not available here.",
+    "evidence": "Project-record scope · no sensitivity values in workspace · nothing estimated",
+    "caption": "The project record contains a sensitivity analysis over k, R, history, cooling and altitude (fact card). The actual table is absent from this workspace, so this figure plots no values. Copy the source values into this structure before submission; do not fill it with estimates.",
+    "inWords": "The project record names k, R, history, cooling and altitude as sensitivity dimensions. The workspace contains no values, ranges or results for them, so none are shown.",
+    "dataTable": {
+      "caption": "Figure 3 data: sensitivity appendix structure (no values available)",
+      "head": [
+        "Dimension",
+        "Values tested",
+        "Effect on MAE / missed nights / false alarms",
+        "Status"
+      ],
+      "rows": [
+        [
+          "k",
+          "Not in workspace",
+          "Not in workspace",
+          "Source table required"
+        ],
+        [
+          "R",
+          "Not in workspace",
+          "Not in workspace",
+          "Source table required"
+        ],
+        [
+          "history",
+          "Not in workspace",
+          "Not in workspace",
+          "Source table required"
+        ],
+        [
+          "cooling",
+          "Not in workspace",
+          "Not in workspace",
+          "Source table required"
+        ],
+        [
+          "altitude",
+          "Not in workspace",
+          "Not in workspace",
+          "Source table required"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "figure-counts",
+    "title": "MAE alone would pick last night’s minimum. The decision counts tell a different story.",
+    "subtitle": "Missed low-oxygen nights and false alarms count different mistakes. Both panels use the same 6,387 held-out test nights; missing counts stay missing.",
+    "evidence": "Real held-out USGS data · 6,387 test nights · 56 unseen sites · 2024",
+    "caption": "Counts are out of all 6,387 held-out test nights and depend on the project-record thresholds (numeric cutoffs not in workspace). S6 has the fewest recorded missed low-oxygen nights (227), the comparison rule has the fewest recorded false alarms (262 vs S6’s 390), and last night’s minimum has the lowest recorded MAE (0.508 mg/L, Figure 1). No single rule is best on every recorded measure.",
+    "inWords": "Out of 6,387 held-out test nights, S6 recorded 227 missed low-oxygen nights and 390 false alarms. Last night’s minimum recorded 276 missed nights and the physics model 352; neither has a false-alarm count in the workspace. The comparison rule in the project record recorded 262 false alarms, with no missed-night count in the workspace. Two-point current practice has neither count in the workspace.",
+    "dataTable": {
+      "caption": "Decision counts out of 6,387 test nights",
+      "head": [
+        "Rule",
+        "Missed low-oxygen nights",
+        "False alarms"
+      ],
+      "rows": [
+        [
+          "Physics model",
+          "352",
+          "Not in workspace"
+        ],
+        [
+          "Last night’s minimum (persistence)",
+          "276",
+          "Not in workspace"
+        ],
+        [
+          "Two-point current practice",
+          "Not in workspace",
+          "Not in workspace"
+        ],
+        [
+          "S6 rule",
+          "227",
+          "390"
+        ],
+        [
+          "Comparison rule (project record)",
+          "Not in workspace",
+          "262"
+        ]
+      ],
+      "rowRules": [
+        "physics",
+        "persistence",
+        "currentPractice",
+        "s6",
+        "comparison"
+      ]
+    }
+  }
+]
