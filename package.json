@@ -1,0 +1,31 @@
+{
+  "name": "nine-pm-aerator-call",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The 9pm Aerator Call: a decision table for overnight oxygen rules, built from held-out USGS results.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "figures": "node scripts/export-figures.ts",
+    "claims": "node scripts/claims-audit.ts",
+    "qa": "node scripts/qa.ts",
+    "deliverables": "node scripts/deliverables.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/public-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
