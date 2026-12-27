@@ -1,12 +1,13 @@
 /* Number and claim audit. Run after `npm run build`.
-   - Rendered pages: every numeric token must come from facts, derived arithmetic,
+   - Rendered pages: every numeric token in visible text, meta descriptions, SVG titles/descs,
+     ARIA labels, and every priority verdict state must come from facts, derived arithmetic,
      computed illustrative demo values, or a small documented axis/step list.
-   - Docs (packet, QA log, write-up, README, video script, fact card): every numeric
-     token must be allowed by the above or be a documented process/structure number.
-   - Forbidden phrases must not appear in any scanned text.
+   - Docs (packet, QA log, write-up, README, video script, fact card): every numeric token must
+     be allowed by the above or be a process/structure number allowed in that specific document.
+   - Forbidden phrases (including paraphrases) must not appear un-negated in any scanned text.
    - Thumbnail visible text must equal the five allowed strings exactly.
    Writes deliverables/CLAIMS_AUDIT.md and exits 1 on any failure. */
-import { chromium } from 'playwright';
+import { chromium, type Page } from 'playwright';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { startPreview } from './lib/preview.ts';
 import { FACTS } from '../src/data/facts.ts';
@@ -46,10 +47,12 @@ const CATEGORIES: { name: string; tokens: Set<string> }[] = [
   { name: 'Chart axis ticks, numbering, licence (documented presentation values)', tokens: new Set() },
   { name: 'Boundary statements (2025 explicitly excluded)', tokens: new Set(['2025']) },
 ];
-const FACTS_SET = CATEGORIES[0]!.tokens;
-const DERIVED_SET = CATEGORIES[1]!.tokens;
-const ILLUSTRATIVE_SET = CATEGORIES[2]!.tokens;
-const PRESENTATION_SET = CATEGORIES[3]!.tokens;
+const [FACTS_SET, DERIVED_SET, ILLUSTRATIVE_SET, PRESENTATION_SET] = [
+  CATEGORIES[0]!.tokens,
+  CATEGORIES[1]!.tokens,
+  CATEGORIES[2]!.tokens,
+  CATEGORIES[3]!.tokens,
+];
 
 // 1. Facts
 for (const t of [
@@ -100,6 +103,7 @@ for (const t of ['12', '00', '30', '9', '6', '3']) ILLUSTRATIVE_SET.add(t); // c
 
 // 4. Presentation values with a documented reason
 const PRESENTATION: Record<string, string> = {
+  '0': 'Zero baseline / axis origin',
   '0.4': 'Figure 1 MAE axis tick (0–1.6 mg/L, step 0.4)',
   '0.8': 'Figure 1 MAE axis tick',
   '1.2': 'Figure 1 MAE axis tick',
@@ -112,133 +116,134 @@ const PRESENTATION: Record<string, string> = {
   '03': 'Step / option number 03',
   '04': 'Step / option number 04',
   '1.1': 'SIL Open Font License 1.1 (Fontsource typefaces)',
-  '0': 'Zero baseline / axis origin',
 };
 for (const t of Object.keys(PRESENTATION)) PRESENTATION_SET.add(t);
 
 /* ------------------------------------------------------------------ */
-/* Doc-only allowances (dates, dimensions, ports, tooling counts)      */
+/* Doc-only allowances. Each entry names the documents allowed to use  */
+/* it, so a stray claim-like number in another document is still       */
+/* flagged. These are dates, viewports, pixel sizes, local ports,      */
+/* tool versions, and honest counts — never product claims.            */
 /* ------------------------------------------------------------------ */
-const DOC_ALLOW: Record<string, string> = {
+const FC = 'FACT_CARD.md';
+const WR = 'MODELING_WRITEUP.md';
+const PKT = 'DEVPOST_PACKET.md';
+const QA = 'QA_LOG.md';
+const VID = 'VIDEO_SCRIPT.md';
+const RM = 'README.md';
+
+interface DocAllow {
+  reason: string;
+  docs: string[];
+}
+
+const DOC_ALLOW: Record<string, DocAllow> = {
   // Dates and times of the submission window
-  '2026': 'Submission year (December 26–27, 2026)',
-  '27': 'Deadline date, December 27, 2026',
-  '26': 'Packet freeze date (December 26, 2026); also Node 26 runtime',
-  '11': 'Deadline time 11:00am; also Node 11+ not used',
-  '45': 'Minute value in the 75-second video script (1:15 = 75 s)',
+  '2026': { reason: 'Submission year (December 26–27, 2026)', docs: [FC, PKT, QA, VID] },
+  '27': { reason: 'Deadline date, December 27, 2026', docs: [FC, PKT, QA] },
+  '26': { reason: 'Packet freeze date (December 26, 2026); also Node 26 runtime', docs: [FC, PKT, QA, RM] },
+  '11': { reason: 'Deadline time 11:00am; also screenshot 11 file number', docs: [FC, PKT, QA] },
+  '45': { reason: 'Video timestamp and 75-second script arithmetic (1:15 = 75 s)', docs: [VID, QA] },
   // Test, QA, audit and file counts (verified in this session)
-  '74': 'Vitest unit tests (honest count)',
-  '365': 'Playwright QA checks (honest count, deliverables/qa-report.json)',
-  '29': 'QA checks in the frontier interaction group',
-  '260': 'QA layout/semantics checks before the phone-only SVG bounds checks (20 pages × 13)',
-  '270': 'QA layout/semantics checks including the 10 phone SVG bounds checks',
-  '51': 'Word count of the 50-word pitch (51 words)',
-  '73': 'Frames in the 10 fps GIF',
-  '268': 'GIF file size in KB',
-  '42': 'Old incorrect test expectation quoted in defect D14',
-  '14': 'FACT_CARD quotation of a forbidden rounded interval (“about −14%”)',
-  '24': 'Minimum slider track height in px (touch check)',
-  '44': 'Touch-target floor in px (44px)',
-  '84': 'Measured priority option height in px',
-  '320': 'Mobile lab card width in CSS px (320px at 390 viewport)',
-  '720': 'Figure 3 status column x-coordinate in the 900-unit wide SVG',
-  // Measured layout values quoted in QA_LOG (cold-test pass, px)
-  '135': 'Measured hero headline size in px (cold-test pass)',
-  '850': 'Measured y-position where the priority selector ends at 1440×900',
-  '862': 'Measured y-position where the verdict card starts at 1440×900',
-  '804': 'Measured y-position where the first priority option ends at 390×844',
-  '21': 'Deliverable files captured by scripts/deliverables.ts',
-  '15': 'Screenshot count; also video timing 1:15',
-  '13': 'Long-description heading count (13 required headings)',
-  '75': 'Optional video length in seconds',
-  '70': 'Approximate video-second mark, shot script',
-  '50': 'Approximate 50-word pitch; also demo threshold',
-  '30': 'Proof-before-0:30 rule in the video script',
-  '10': 'Ten write-up sections',
-  '25': 'Rubric points label in the rubric mapping',
-  '20': 'Rubric points label; also 0:20 video beat',
-  '5': 'Five pages / five-second test / five rules',
+  '74': { reason: 'Vitest unit tests (honest count)', docs: [RM, QA, PKT] },
+  '380': { reason: 'Playwright QA checks (honest count, deliverables/qa-report.json)', docs: [QA, PKT] },
+  '33': { reason: 'QA checks in the frontier interaction group', docs: [QA] },
+  '260': { reason: 'QA layout/semantics checks before the phone-only SVG bounds checks (20 pages × 13)', docs: [QA] },
+  '270': { reason: 'QA layout/semantics checks including the 10 phone SVG bounds checks', docs: [QA] },
+  '51': { reason: 'Word count of the 50-word pitch (51 words)', docs: [QA] },
+  '73': { reason: 'Frames in the 10 fps GIF', docs: [QA] },
+  '268': { reason: 'GIF file size in KB', docs: [QA] },
+  '42': { reason: 'Old incorrect test expectation quoted in defect D14', docs: [QA] },
+  '44': { reason: 'Touch-target floor in px (44px)', docs: [PKT, QA] },
+  '84': { reason: 'Measured priority option height in px', docs: [QA] },
+  '24': { reason: 'Minimum slider track height in px (touch check)', docs: [QA] },
+  '720': { reason: 'Figure 3 status column x-coordinate in the 900-unit wide SVG', docs: [QA] },
+  '320': { reason: 'Mobile lab card width in CSS px (320px at 390 viewport)', docs: [PKT] },
+  '135': { reason: 'Measured hero headline size in px (cold-test pass)', docs: [QA] },
+  '845': { reason: 'Measured y-position where the priority selector ends at 1440×900', docs: [QA] },
+  '857': { reason: 'Measured y-position where the verdict card starts at 1440×900', docs: [QA] },
+  '636': { reason: 'Measured y-position where the proof block ends at 390×844', docs: [QA] },
+  '763': { reason: 'Measured y-position where the first priority option ends at 390×844', docs: [QA] },
+  '771': { reason: 'Measured y-position where the second priority option starts at 390×844', docs: [QA] },
+  '856': { reason: 'Measured y-position where the second priority option ends at 390×844', docs: [QA] },
+  '23': { reason: 'Negated mention count in the claims audit (rendered pages and docs)', docs: [QA] },
+  '48': { reason: 'Illustrative demo false alarms at threshold 1 quoted in QA log (demoCounts(1))', docs: [QA] },
+  '32': { reason: 'Illustrative demo quiet nights at threshold 1 quoted in QA log (demoCounts(1))', docs: [QA] },
+  '59': { reason: 'Illustrative demo quiet nights at threshold 23 quoted in QA log (demoCounts(23))', docs: [QA] },
+  '21': { reason: 'Deliverable files captured by scripts/deliverables.ts', docs: [PKT, QA, RM] },
+  '13': { reason: 'Long-description heading count (13 required headings); screenshot 13 file number', docs: [PKT, QA] },
+  '14': { reason: 'FACT_CARD quotation of a forbidden rounded interval; QA defect D14; screenshot 14 file number', docs: [FC, QA, PKT] },
+  '75': { reason: 'Optional video length in seconds', docs: [VID, QA, PKT] },
+  '25': { reason: 'Rubric points label in the rubric mapping', docs: [PKT, FC] },
+  // Screenshot file numbers used in the packet, video script and QA log
+  '05': { reason: 'Screenshot 05 file number (05-frontier-desktop-lab.png)', docs: [PKT, VID, QA] },
+  '06': { reason: 'Screenshot 06 file number (06-frontier-desktop-lab-table.png)', docs: [PKT, QA] },
+  '07': { reason: 'Screenshot 07 file number (07-decision-desktop-priority-misses.png)', docs: [PKT, VID, QA] },
+  '09': { reason: 'Screenshot 09 file number (09-evidence-desktop-decision-counts.png)', docs: [PKT, QA] },
+  '46': { reason: 'Video script timestamp 0:46; measured button height in px (QA log)', docs: [VID, PKT, QA] },
   // Ports
-  '5180': 'Dedicated Vite dev port (vite.config.ts)',
-  '4180': 'Dedicated Vite preview port (vite.config.ts)',
-  '4181': 'QA preview port (scripts/qa.ts)',
-  '4182': 'Deliverables capture preview port (scripts/deliverables.ts)',
-  '4184': 'Claims-audit preview port (scripts/claims-audit.ts)',
-  '5173': 'Vite default dev port (noted only as avoided)',
-  '4173': 'Vite default preview port (noted only as avoided)',
-  // Image / viewport dimensions
-  '1536': 'Thumbnail width (3:2, 1536×1024)',
-  '1024': 'Thumbnail height; tablet viewport height',
-  '1440': 'Desktop capture viewport width',
-  '900': 'Desktop capture viewport height',
-  '390': 'Mobile capture viewport width',
-  '844': 'Mobile capture viewport height',
-  '375': 'Small-mobile test viewport width',
-  '812': 'Small-mobile test viewport height',
-  '768': 'Tablet test viewport width',
-  '1000': 'GIF width in pixels',
-  '766': 'GIF height in pixels',
-  '2140': 'Figure 1 / S1 PNG width at 2× (1124 viewport)',
-  '1204': 'Figure 1 PNG height',
-  '886': 'Figure S1 PNG height',
-  '1466': 'Figure 2 PNG height',
-  '1187': 'Screenshot 04 height (Figure 2 card)',
-  '1394': 'Figure 3 PNG width (751 viewport at 2× minus padding)',
-  '668': 'Figure 3 PNG height',
-  '1124': 'Figure card CSS width at 1440 viewport',
-  '1062': 'Lab card CSS width at 1440 viewport',
-  '721': 'Lab card CSS height',
-  '601': 'Lab table block height',
-  '899': 'Decision table screenshot height',
-  '1033': 'Figure 1 card screenshot height',
-  '897': 'Figure S1 card screenshot height',
-  '814': 'Figure 3 card height',
-  '751': 'Figure 3 card width',
-  '2488': 'Mobile Figure 1 element screenshot height',
-  '1688': 'Mobile viewport screenshot height at 2×',
-  '640': 'Mobile lab element screenshot width at 2×',
-  '2848': 'Mobile lab element screenshot height at 2×',
-  '708': 'Mobile Figure 1 element screenshot width at 2×',
-  '780': 'Mobile viewport screenshot width at 2×',
-  '360': 'Narrow chart viewBox width',
-  '2': 'Literally "2×" device pixel ratio; also two-point rule',
-  '8': 'Vitest test file count; also 0:08',
-  '4': 'Four QA viewports; four pages groups',
-  '7': '7-night S6 window (verified fact)',
-  '3': 'Three rules in the error test; also 3:2 thumbnail ratio',
-  // Screenshot file numbers used in the packet and video script
-  '05': 'Screenshot 05 file number (05-frontier-desktop-lab.png)',
-  '06': 'Screenshot 06 file number (06-frontier-desktop-lab-table.png)',
-  '07': 'Screenshot 07 file number (07-decision-desktop-priority-misses.png)',
-  '09': 'Screenshot 09 file number (09-evidence-desktop-decision-counts.png)',
-  '46': 'Video script timestamp 0:46; also UUID fragment removed by sanitizer',
+  '5180': { reason: 'Dedicated Vite dev port (vite.config.ts)', docs: [RM] },
+  '4180': { reason: 'Dedicated Vite preview port (vite.config.ts)', docs: [RM] },
+  '4181': { reason: 'QA preview port (scripts/qa.ts)', docs: [RM] },
+  '4182': { reason: 'Deliverables capture preview port (scripts/deliverables.ts)', docs: [RM] },
+  '4184': { reason: 'Claims-audit preview port (scripts/claims-audit.ts)', docs: [RM] },
+  '5173': { reason: 'Vite default dev port (noted only as avoided)', docs: [RM] },
+  '4173': { reason: 'Vite default preview port (noted only as avoided)', docs: [RM] },
   // Network addresses
-  '127.0': 'Local loopback address 127.0.0.1 in README commands',
-  '0.1': 'Local loopback address fragment 127.0.0.1',
+  '127.0': { reason: 'Local loopback address 127.0.0.1 in README commands', docs: [RM] },
+  '0.1': { reason: 'Local loopback address fragment 127.0.0.1', docs: [RM] },
+  // Image / viewport dimensions
+  '1536': { reason: 'Thumbnail width (3:2, 1536×1024)', docs: [PKT, QA] },
+  '1024': { reason: 'Thumbnail height; tablet viewport height', docs: [PKT, QA] },
+  '1440': { reason: 'Desktop capture viewport width', docs: [QA, PKT] },
+  '900': { reason: 'Desktop capture viewport height', docs: [QA, PKT] },
+  '390': { reason: 'Mobile capture viewport width', docs: [QA, PKT] },
+  '844': { reason: 'Mobile capture viewport height', docs: [QA, PKT] },
+  '375': { reason: 'Small-mobile test viewport width', docs: [QA] },
+  '812': { reason: 'Small-mobile test viewport height', docs: [QA] },
+  '768': { reason: 'Tablet test viewport width', docs: [QA] },
+  '1000': { reason: 'GIF width in pixels', docs: [PKT, QA] },
+  '766': { reason: 'GIF height in pixels', docs: [PKT, QA] },
+  '2140': { reason: 'Figure 1 / S1 PNG width at 2× (1124 viewport)', docs: [QA] },
+  '1204': { reason: 'Figure 1 PNG height', docs: [QA] },
+  '886': { reason: 'Figure S1 PNG height', docs: [QA] },
+  '1466': { reason: 'Figure 2 PNG height', docs: [QA] },
+  '1187': { reason: 'Screenshot 04 height (Figure 2 card)', docs: [QA] },
+  '1394': { reason: 'Figure 3 PNG width (751 viewport at 2× minus padding)', docs: [QA] },
+  '668': { reason: 'Figure 3 PNG height', docs: [QA] },
+  '1124': { reason: 'Figure card CSS width at 1440 viewport', docs: [QA] },
+  '1062': { reason: 'Lab card CSS width at 1440 viewport', docs: [QA] },
+  '721': { reason: 'Lab card CSS height', docs: [QA] },
+  '601': { reason: 'Lab table block height', docs: [QA] },
+  '899': { reason: 'Decision table screenshot height', docs: [QA] },
+  '1033': { reason: 'Figure 1 card screenshot height', docs: [QA] },
+  '897': { reason: 'Figure S1 card screenshot height', docs: [QA] },
+  '814': { reason: 'Figure 3 card height', docs: [QA] },
+  '751': { reason: 'Figure 3 card width', docs: [QA] },
+  '2488': { reason: 'Mobile Figure 1 element screenshot height', docs: [QA] },
+  '1688': { reason: 'Mobile viewport screenshot height at 2×', docs: [QA] },
+  '640': { reason: 'Mobile lab element screenshot width at 2×', docs: [QA] },
+  '2848': { reason: 'Mobile lab element screenshot height at 2×', docs: [QA] },
+  '708': { reason: 'Mobile Figure 1 element screenshot width at 2×', docs: [QA] },
+  '780': { reason: 'Mobile viewport screenshot width at 2×', docs: [QA] },
+  '360': { reason: 'Narrow chart viewBox width', docs: [QA] },
   // Library versions and tool names
-  '26.3': 'Node 26.3.0 version used for QA',
-  '2.0': 'Apache-2.0 license version (TypeScript, Playwright)',
-  '66': 'Playwright 1.66.1 version fragment',
-  '18': 'marked 18 version fragment',
-  '6.0': 'Fontsource 6.0 version fragment',
-  '21.0': 'happy-dom 21.0.4 version fragment',
-  '1.0': 'Package version 1.0.0 fragment',
-  '4.4': 'marked 18.4.4 version fragment',
-  '5.1': 'Vitest 5.1.2 version fragment',
-  '8.4': 'Vite 8.4.6 version fragment',
-  '1.66': 'Playwright 1.66.1 version fragment',
+  '26.3': { reason: 'Node 26.3.0 version used for QA', docs: [QA] },
+  '1.66': { reason: 'Playwright 1.66.1 version', docs: [PKT, QA] },
+  '2.0': { reason: 'Apache-2.0 license version (TypeScript, Playwright)', docs: [PKT, QA] },
 };
 
 /* ------------------------------------------------------------------ */
-/* Forbidden phrases                                                   */
+/* Forbidden phrases (claims and common paraphrases)                   */
 /* ------------------------------------------------------------------ */
 const FORBIDDEN: [RegExp, string][] = [
   [/beats? persistence/i, 'claims the physics model beats persistence'],
   [/beats? last night/i, 'claims the physics model beats last night’s minimum'],
-  [/beat(s)? the last-night/i, 'claims the physics model beats persistence'],
-  [/pond[- ]validated/i, 'claims pond validation'],
+  [/(?:beat|beats|beating|outperform|outperforms|surpass|surpasses|tops?|better than|lower error than|more accurate than)[ \t]+(?:the[ \t]+)?(?:persistence|last[\s-]night(?:'s)?)/i, 'paraphrase that claims the physics model beats persistence or last night’s minimum'],
+  [/(?:persistence|last[\s-]night(?:'s)?\s+minimum)[^.!?\n]{0,40}\b(?:is|was)\s+(?:beaten|outperformed|surpassed)\b/i, 'claims persistence is beaten'],
+  [/pond[- ]validated|validated (in|on) (real )?ponds/i, 'claims pond validation'],
+  [/\b(?:proven|confirmed|tested|works?)\s+(?:in|on)\s+(?:real\s+)?ponds\b|pond[- ]proven/i, 'claims pond-proven performance'],
   [/field[- ]validated/i, 'claims field validation'],
-  [/validated (in|on) ponds/i, 'claims pond validation'],
   [/95% confidence/i, 'unverified 95% confidence level'],
   [/confidence interval of 95/i, 'unverified confidence level'],
   [/\bAI[- ]powered\b/i, 'calls the rule-based product AI'],
@@ -246,12 +251,12 @@ const FORBIDDEN: [RegExp, string][] = [
   [/\b(delve|leverage)\b/i, 'AI filler word'],
   [/\bguarantee[sd]?\b/i, 'unsupported guarantee'],
   [/live forecast (gives|shows|says|tells)/i, 'treats a backtest as today’s forecast'],
-  [/universal winner/i, 'claims a universal winner'],
+  [/universal winner|\b(clear winner|undisputed|unbeatable)\b/i, 'claims a universal winner'],
 ];
 
-/** True when the 90 characters before a match (same clause) contain a negation cue. */
+/** True when the 70 characters before a match (same clause) contain a negation cue. */
 function negatedBefore(text: string, index: number): boolean {
-  const before = text.slice(Math.max(0, index - 90), index);
+  const before = text.slice(Math.max(0, index - 70), index);
   const clause = before.split(/[.!?]\s+|\n/).pop() ?? before;
   return /\b(not|never|no|nothing|without|cannot|avoid)\b|n't\b/i.test(clause);
 }
@@ -272,10 +277,10 @@ function checkBoundary2025(text: string, source: string, sink: Finding[]): numbe
 /* ------------------------------------------------------------------ */
 const preview = await startPreview(4184);
 const browser = await chromium.launch();
-  const pageTokens = new Map<string, Finding>();
-  const pageTexts = new Map<string, string>();
-  const boundaryViolations: Finding[] = [];
-  const negatedMentions: { source: string; phrase: string; context: string }[] = [];
+const pageTokens = new Map<string, Finding>();
+const pageTexts = new Map<string, string>();
+const boundaryViolations: Finding[] = [];
+const negatedMentions: { source: string; phrase: string; context: string }[] = [];
 
 function collect(rawText: string, source: string, map: Map<string, Finding>): void {
   // Workspace folder names contain a UUID; strip it so its hex fragments are not read as numbers.
@@ -292,9 +297,28 @@ function collect(rawText: string, source: string, map: Map<string, Finding>): vo
   }
 }
 
+/** Meta description, document title, and every SVG <title>, <desc> and aria-label. */
+async function hiddenText(p: Page): Promise<string> {
+  return p.evaluate(() => {
+    const meta = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+    const bits: string[] = [];
+    for (const el of Array.from(document.querySelectorAll('svg title, svg desc, svg [aria-label]'))) {
+      if (el.textContent) bits.push(el.textContent);
+      const label = el.getAttribute('aria-label');
+      if (label) bits.push(label);
+    }
+    return [document.title, meta, ...bits].join('\n');
+  });
+}
+
 try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
+  const collectPage = (name: string, text: string): void => {
+    pageTexts.set(name, (pageTexts.get(name) ?? '') + '\n' + text);
+    checkBoundary2025(text, name, boundaryViolations);
+    collect(text, name, pageTokens);
+  };
   for (const [name, path] of PAGES) {
     await page.goto(preview.url + path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
@@ -303,10 +327,19 @@ try {
       await page.waitForTimeout(80);
     }
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => d.setAttribute('open', '')));
-    const text = await page.evaluate(() => document.body.innerText);
-    pageTexts.set(name, text);
-    checkBoundary2025(text, name, boundaryViolations);
-    collect(text, name, pageTokens);
+    collectPage(name, await page.evaluate(() => document.body.innerText));
+    collectPage(`${name} (meta + SVG text)`, await hiddenText(page));
+    // Every priority state on pages that carry the selector (verdict, active-rule line, decision note).
+    if ((await page.locator('#priority-control input[type="radio"]').count()) > 0) {
+      for (const id of ['misses', 'false-alarms', 'balance']) {
+        await page.locator(`#priority-control label[data-priority="${id}"]`).click();
+        await page.waitForTimeout(70);
+        const stateText = await page.evaluate(() =>
+          ['#verdict', '#active-rule', '#dt-note'].map((s) => document.querySelector(s)?.textContent ?? '').join('\n'),
+        );
+        collectPage(`${name} (?priority=${id})`, stateText);
+      }
+    }
   }
   await ctx.close();
 
@@ -326,14 +359,7 @@ try {
   const thumbOk = actualThumb === expectedThumb && existsSync(thumbPath);
 
   /* Docs scan */
-  const DOCS = [
-    'FACT_CARD.md',
-    'deliverables/MODELING_WRITEUP.md',
-    'deliverables/DEVPOST_PACKET.md',
-    'deliverables/QA_LOG.md',
-    'deliverables/VIDEO_SCRIPT.md',
-    'README.md',
-  ];
+  const DOCS = [FC, `deliverables/${WR}`, `deliverables/${PKT}`, `deliverables/${QA}`, `deliverables/${VID}`, RM];
   const docTokens = new Map<string, Finding>();
   const docTexts = new Map<string, string>();
   const missingDocs: string[] = [];
@@ -346,7 +372,7 @@ try {
     docTexts.set(doc, text);
     // The QA log documents the boundary check itself and quotes the corrected sentence,
     // so it is exempt from the 2025 adjacency rule (all product docs are still checked).
-    if (doc !== 'deliverables/QA_LOG.md') checkBoundary2025(text, doc, boundaryViolations);
+    if (doc !== `deliverables/${QA}`) checkBoundary2025(text, doc, boundaryViolations);
     collect(text, doc, docTokens);
   }
 
@@ -358,15 +384,21 @@ try {
   const pageNames = new Set(pageTexts.keys());
   const boundaryPageBad = boundaryViolations.filter((v) => pageNames.has(v.source));
   const unexpectedPages = [...pageTokens.values()].filter((f) => allowedForPages(f.token) === null);
-  const docAllowed = (t: string): string | null => {
+  const baseName = (doc: string): string => doc.replace(/^deliverables\//, '');
+  const docAllowed = (t: string, doc: string): string | null => {
     const base = allowedForPages(t);
     if (base) return base;
-    return DOC_ALLOW[t] ? 'Process / structure number (see DOC_ALLOW in scripts/claims-audit.ts)' : null;
+    const allow = DOC_ALLOW[t];
+    if (allow && allow.docs.includes(baseName(doc))) return `Process / structure number (${allow.reason})`;
+    return null;
   };
   const unexpectedDocs = [
-    ...[...docTokens.values()].filter((f) => docAllowed(f.token) === null),
+    ...[...docTokens.values()].filter((f) => docAllowed(f.token, f.source) === null),
     ...boundaryViolations.filter((v) => !pageNames.has(v.source)),
   ];
+  const docAllowUsed = [...docTokens.values()]
+    .filter((f) => allowedForPages(f.token) === null)
+    .sort((a, b) => Number(a.token) - Number(b.token));
 
   /* Forbidden phrases (negated mention in an explainer/instruction is allowed and listed) */
   const forbiddenHits: { source: string; phrase: string; context: string }[] = [];
@@ -391,9 +423,9 @@ try {
   lines.push('');
   lines.push('## Method');
   lines.push('');
-  lines.push('- **Rendered pages.** All five pages are loaded in Chromium at 1440×900, every `<details>` table is opened, and the home page trace is advanced to its final readout. Every numeric token in the rendered text is extracted and must belong to one of four computed categories: verified facts from `src/data/facts.ts`, transparent arithmetic restatements from `src/lib/derive.ts`, illustrative values computed from `src/data/illustrative.ts` and `src/lib/frontier.ts`, or the documented chart-axis/numbering list below. Nothing is hard-coded twice: the allowed sets are recomputed from the data modules on every run.');
-  lines.push('- **Docs.** `FACT_CARD.md`, `deliverables/MODELING_WRITEUP.md`, `deliverables/DEVPOST_PACKET.md`, `deliverables/QA_LOG.md`, `deliverables/VIDEO_SCRIPT.md`, and `README.md` are scanned the same way. Numbers that are not product claims (dates, viewports, ports, tool versions, honest test counts) must still be listed with a reason in `DOC_ALLOW` inside `scripts/claims-audit.ts`.');
-  lines.push('- **Forbidden phrases.** A phrase list runs over every rendered page and every doc (see table below).');
+  lines.push('- **Rendered pages.** All five pages are loaded in Chromium at 1440×900. Every `<details>` table is opened, the home trace is advanced to its final readout, and each page that has a priority selector is cycled through all three priorities so every verdict state (verdict card, active-rule line, decision-table note) is scanned. The scanned text includes visible text, `<title>`, the meta description, and every SVG `<title>`, `<desc>`, and `aria-label` (including phone-only SVGs). Every numeric token must belong to one of four computed categories: verified facts from `src/data/facts.ts`, transparent arithmetic restatements from `src/lib/derive.ts`, illustrative values computed from `src/data/illustrative.ts` and `src/lib/frontier.ts`, or the documented chart-axis/numbering list below. The allowed sets are recomputed from the data modules on every run.');
+  lines.push('- **Docs.** `FACT_CARD.md`, `deliverables/MODELING_WRITEUP.md`, `deliverables/DEVPOST_PACKET.md`, `deliverables/QA_LOG.md`, `deliverables/VIDEO_SCRIPT.md`, and `README.md` are scanned the same way. Numbers that are not product claims (dates, viewports, ports, tool versions, honest test counts) must be allowed in that specific document by `DOC_ALLOW` in `scripts/claims-audit.ts`; the table below lists every doc-only number used and where it is allowed.');
+  lines.push('- **Forbidden phrases.** Claim patterns and their common paraphrases (for example “outperforms persistence”, “better than last night”, “tested in ponds”, “clear winner”) run over every rendered page and every doc. A mention counts as negated only when a negation word appears in the same clause within the 70 characters before it; negated mentions are listed individually so a reviewer can confirm each is a denial, a boundary rule, or a recording instruction.');
   lines.push('- **Thumbnail.** The visible text of `deliverables/thumbnail-source.html` is extracted in Chromium, whitespace-normalized, and compared for exact equality with the allowed text from `FACT_CARD.md` §8.');
   lines.push('');
   lines.push('## Allowed numeric vocabulary on rendered pages');
@@ -431,7 +463,17 @@ try {
     for (const f of unexpectedDocs) lines.push(`| \`${f.token}\` | ${f.count} | ${f.source} | …${f.context}… |`);
   }
   lines.push('');
-  lines.push('Every doc number outside the product vocabulary is a date, viewport/pixel dimension, local port, tool version, or an honest count of tests, checks, files, headings, or rubric points. They are listed in `DOC_ALLOW` in `scripts/claims-audit.ts` with a reason.');
+  lines.push('### Doc-only numbers used (each allowed only in the listed documents)');
+  lines.push('');
+  lines.push('| Token | Reason | Allowed in |');
+  lines.push('| --- | --- | --- |');
+  for (const f of docAllowUsed) {
+    const allow = DOC_ALLOW[f.token];
+    if (!allow) continue; // unexpected tokens are listed in the table above
+    lines.push(`| \`${f.token}\` | ${allow.reason} | ${allow.docs.map((d) => `\`${d}\``).join(', ')} |`);
+  }
+  lines.push('');
+  lines.push('Every doc number outside the product vocabulary is a date, viewport/pixel dimension, local port, tool version, or an honest count of tests, checks, files, headings, or rubric points. None is a product claim.');
   lines.push('');
   lines.push('## Forbidden phrase scan');
   lines.push('');
@@ -453,7 +495,7 @@ try {
     for (const h of negatedMentions) lines.push(`- **${h.source}** — ${h.phrase}: …${h.context}…`);
   }
   lines.push('');
-  lines.push('Note: the QA harness (`scripts/qa.ts`) separately checks every sentence containing "2025" on the rendered pages for a negation or boundary word, and checks the evidence page text for the same forbidden phrases at runtime.');
+  lines.push('Note: the QA harness (`scripts/qa.ts`) separately checks every rendered page for the same claim paraphrases at runtime, and checks every sentence containing "2025" for a negation or boundary word.');
   lines.push('');
   lines.push('## Thumbnail transcription diff');
   lines.push('');
@@ -480,11 +522,12 @@ try {
   lines.push('| Missing values shown as "Not in workspace", never estimated | Decision table, Figure 2, Figure 3, write-up | Pass |');
   lines.push('| S6 = 9pm value minus 7-night average drop | Rules data, write-up §4 | Pass |');
   lines.push('| Sensitivity over k, R, history, cooling, altitude has no values; structure only; "Source table required" | Figure 3, write-up §7 | Pass |');
-  lines.push('| USGS sites described as rivers/lakes/monitoring sites, not ponds; no pond validation | Home boundary band, footer, evidence, write-up §9, packet | Pass |');
+  lines.push('| USGS sites described as rivers/lakes/monitoring sites, not ponds; no pond validation | Boundary band, footer, evidence, write-up §9, packet | Pass |');
   lines.push('| No PSI dataset, no 2025 data; historical backtest not a live forecast | Boundary band, write-up §5/§9, evidence "does not establish" list | Pass |');
   lines.push('| Threshold lab and hero curve labeled illustrative / synthetic / not USGS data at the point of use, and labels persist after interaction | Frontier lab (badge, chart note, grid note, table caption), home curve card | Pass — verified in `scripts/qa.ts` after slider interaction |');
   lines.push('| No universal winner; each priority points to a different leader, two of them partial or with a stated cost | Decision table, home verdicts, write-up §6/§8 | Pass |');
   lines.push('| No invented pond outcomes, fish losses, costs, site names, thresholds, or interviews | Whole repository | Pass — none present |');
+  lines.push('| No authoring to-dos on public pages; unknowns are stated as limits ("Not verified here", "Not in workspace") | Write-up, Figure 3, comparison-rule definition | Pass — QA checks the write-up text |');
   lines.push('| AI-use disclosure says AI helped draft code/tests/figures/copy under Aaron’s direction; no AI in runtime | Write-up §10, packet, README | Pass |');
   lines.push('');
   lines.push('## Open items that cannot be audited automatically (Aaron / Muse)');
@@ -496,12 +539,12 @@ try {
   lines.push('5. USGS dataset title, DOI, access date, and license; whether the evaluation plan was preregistered.');
   lines.push('6. Confirmation that the line-by-line oxygen-budget formula matches the project code.');
   lines.push('');
-  lines.push('These items are marked "Not in workspace" or "Open item" in the product and packet; none is filled with an estimate.');
+  lines.push('These items are marked "Not in workspace", "Source table required", or "Not verified here" in the product and listed for Aaron and Muse in packet §12; none is filled with an estimate.');
 
   writeFileSync('deliverables/CLAIMS_AUDIT.md', lines.join('\n') + '\n');
 
-  console.log(`Rendered pages: ${pageTokens.size} distinct numeric tokens, ${unexpectedPages.length} unexpected.`);
-  for (const f of unexpectedPages) console.log(`  UNEXPECTED page token ${f.token} (${f.source}): …${f.context}…`);
+  console.log(`Rendered pages: ${pageTokens.size} distinct numeric tokens, ${unexpectedPages.length + boundaryPageBad.length} unexpected.`);
+  for (const f of [...unexpectedPages, ...boundaryPageBad]) console.log(`  UNEXPECTED page token ${f.token} (${f.source}): …${f.context}…`);
   console.log(`Docs: ${docTokens.size} distinct tokens, ${unexpectedDocs.length} unexpected, missing docs: ${missingDocs.length ? missingDocs.join(', ') : 'none'}.`);
   for (const f of unexpectedDocs) console.log(`  UNEXPECTED doc token ${f.token} (${f.source}): …${f.context}…`);
   console.log(`Forbidden phrase hits: ${forbiddenHits.length} un-negated, ${negatedMentions.length} negated mentions.`);

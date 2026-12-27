@@ -2,6 +2,7 @@
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { startPreview } from './lib/preview.ts';
+import { demoCounts } from '../src/lib/frontier.ts';
 
 interface Result {
   group: string;
@@ -181,6 +182,25 @@ try {
     check('home: proof block above the fold', Boolean(folded.proof) && folded.proof!.bottom <= 900);
     check('home: verdict begins within the first screen (1440×900)', Boolean(folded.hasNext) && folded.hasNext!.top < 900, JSON.stringify(folded.hasNext));
     await ctx.close();
+
+    // Mobile fold: the proof and the first priority option fit in 390×844.
+    const mctx = await newCtx({ width: 390, height: 844 });
+    const mp = await mctx.newPage();
+    await ready(mp, '/');
+    const mfold = await mp.evaluate(() => {
+      const proof = document.querySelector<HTMLElement>('#proof')?.getBoundingClientRect();
+      const first = document.querySelector<HTMLElement>('#priority-control .priority-opt')?.getBoundingClientRect();
+      const second = document.querySelectorAll<HTMLElement>('#priority-control .priority-opt')[1]?.getBoundingClientRect();
+      return {
+        proofBottom: proof ? Math.round(proof.bottom) : null,
+        firstBottom: first ? Math.round(first.bottom) : null,
+        secondTop: second ? Math.round(second.top) : null,
+        secondBottom: second ? Math.round(second.bottom) : null,
+      };
+    });
+    check('mobile cold test: proof block fits above the 844px fold', mfold.proofBottom !== null && mfold.proofBottom <= 844, JSON.stringify(mfold));
+    check('mobile cold test: first priority option fits above the 844px fold', mfold.firstBottom !== null && mfold.firstBottom <= 844, JSON.stringify(mfold));
+    await mctx.close();
   }
 
   /* ---------------------------------------------------------------- */
@@ -222,19 +242,39 @@ try {
     });
     check('home: keyboard focus ring is visible on the selected option after keyboard use', focusedOutline === true);
 
-    // Trace button
+    // Trace button: play → pause → continue → finish, with sparing live announcements.
+    const live = await page.evaluate(() => ({
+      role: document.getElementById('trace-announce')?.getAttribute('role'),
+      live: document.getElementById('trace-announce')?.getAttribute('aria-live'),
+    }));
+    check('home: trace live region exists with role=status and aria-live=polite', live.role === 'status' && live.live === 'polite', JSON.stringify(live));
     const before = await page.locator('#trace-status').textContent();
     await page.locator('#trace-btn').scrollIntoViewIfNeeded();
     await page.locator('#trace-btn').click();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(600);
     const during = await page.locator('#trace-status').textContent();
     const labelDuring = await page.locator('#trace-btn').textContent();
-    check('home: trace starts and announces a time + reading', during !== before && /(PM|AM) · \d\.\d mg\/L/.test(during ?? ''), `${during}`);
+    const announceStart = (await page.locator('#trace-announce').textContent()) ?? '';
+    check('home: trace starts and shows a time + reading', during !== before && /(PM|AM) · \d\.\d mg\/L/.test(during ?? ''), `${during}`);
     check('home: trace button becomes Pause while playing', labelDuring === 'Pause the night', String(labelDuring));
-    await page.waitForTimeout(5300);
+    check('home: live region announces the start only (not each frame)', announceStart.includes('Tracing the illustrative night from 9pm to 6am') && !/\d\.\d mg\/L/.test(announceStart), announceStart);
+    await page.locator('#trace-btn').click();
+    const pausedAt = await page.locator('#trace-status').textContent();
+    const labelPaused = await page.locator('#trace-btn').textContent();
+    const announcePaused = (await page.locator('#trace-announce').textContent()) ?? '';
+    await page.waitForTimeout(400);
+    const stillPaused = await page.locator('#trace-status').textContent();
+    check('home: Pause freezes the night and offers Continue', labelPaused === 'Continue the night' && pausedAt === stillPaused && /(PM|AM) · \d\.\d mg\/L/.test(pausedAt ?? ''), `${pausedAt} / ${labelPaused}`);
+    check('home: live region announces the paused time and reading', announcePaused.startsWith('Paused at ') && announcePaused.includes('illustrative night'), announcePaused);
+    await page.locator('#trace-btn').click();
+    const announceResume = (await page.locator('#trace-announce').textContent()) ?? '';
+    check('home: Continue resumes from the paused point', announceResume.startsWith('Continuing the illustrative night from'), announceResume);
+    await page.waitForFunction(() => document.getElementById('trace-btn')?.textContent === 'Replay the night', undefined, { timeout: 8000 });
     const after = await page.locator('#trace-status').textContent();
     const labelAfter = await page.locator('#trace-btn').textContent();
+    const announceEnd = (await page.locator('#trace-announce').textContent()) ?? '';
     check('home: trace finishes at 6:00 AM and offers Replay', (after ?? '').includes('6:00 AM') && labelAfter === 'Replay the night', `${after} / ${labelAfter}`);
+    check('home: live region announces the finished trace', announceEnd.includes('6:00 AM') && announceEnd.includes('Trace finished'), announceEnd);
     const dots = await page.evaluate(() => Array.from(document.querySelectorAll('[data-trace-dot]')).map((d) => d.getAttribute('opacity')));
     check('home: trace dot is visible after tracing', dots.every((o) => o === '1'), JSON.stringify(dots));
     await ctx.close();
@@ -249,7 +289,9 @@ try {
     await page.locator('#trace-btn').click();
     const after = await page.locator('#trace-status').textContent();
     const label = await page.locator('#trace-btn').textContent();
+    const announced = (await page.locator('#trace-announce').textContent()) ?? '';
     check('reduced motion: Play jumps straight to the final 6:00 AM state', (after ?? '').includes('6:00 AM') && label === 'Replay the night', `${after} / ${label}`);
+    check('reduced motion: live region announces the finished trace', announced.includes('6:00 AM') && announced.includes('Trace finished'), announced);
     await ctx.close();
 
     const ctx2 = await newCtx({ width: 1440, height: 900 });
@@ -366,13 +408,52 @@ try {
     check('frontier slider: threshold 0 counts are exact (0 missed, 20 caught, 80 false alarms, 0 quiet)', kb.missed === '0' && kb.caught === '20' && kb.falseAlarms === '80' && kb.quiet === '0');
     check('frontier slider: table current row is 0', (kb.current ?? '').includes('0') && (kb.current ?? '').includes('suggested') === false);
 
-    // Snap back to suggestion.
+    // ArrowRight from 0 → 1, End → 100, then a pointer click on the track.
+    await page.locator('#lab-threshold').focus();
+    await page.keyboard.press('ArrowRight');
+    const readCounts = () => page.evaluate(() => ({
+      value: document.querySelector<HTMLInputElement>('#lab-threshold')?.value ?? '',
+      out: document.querySelector('#lab-threshold-out')?.textContent ?? '',
+      missed: document.querySelector('#lab-missed')?.textContent ?? '',
+      caught: document.querySelector('#lab-caught')?.textContent ?? '',
+      falseAlarms: document.querySelector('#lab-false')?.textContent ?? '',
+      quiet: document.querySelector('#lab-quiet')?.textContent ?? '',
+      current: document.querySelector('#lab-table-body tr[aria-current="true"] th')?.textContent ?? '',
+    }));
+    const step1 = await readCounts();
+    const e1 = demoCounts(1);
+    check('frontier slider: ArrowRight steps to 1 with counts matching demoCounts(1)', step1.value === '1' && step1.out === '1' && step1.missed === String(e1.missed) && step1.caught === String(e1.caught) && step1.falseAlarms === String(e1.falseAlarms) && step1.quiet === String(e1.quiet), JSON.stringify(step1));
+    await page.keyboard.press('End');
+    const end = await readCounts();
+    check('frontier slider: End jumps to 100 (20 missed, 0 caught, 0 false alarms, 80 quiet)', end.value === '100' && end.missed === '20' && end.caught === '0' && end.falseAlarms === '0' && end.quiet === '80', JSON.stringify(end));
+    const track = await page.locator('#lab-threshold').boundingBox();
+    await page.mouse.click(track!.x + track!.width * 0.25, track!.y + track!.height / 2);
+    const clicked = await readCounts();
+    const ec = demoCounts(Number(clicked.value));
+    check(
+      'frontier slider: pointer click moves the threshold and all counts stay consistent',
+      Number(clicked.value) > 5 && Number(clicked.value) < 55 && clicked.out === clicked.value && clicked.missed === String(ec.missed) && clicked.caught === String(ec.caught) && clicked.falseAlarms === String(ec.falseAlarms) && clicked.quiet === String(ec.quiet) && (clicked.current === clicked.value || clicked.current.startsWith(clicked.value + ' ')),
+      JSON.stringify(clicked),
+    );
+
+    // Reset lab → suggested 22; move off it, then snap back.
+    await page.locator('#lab-reset').click();
+    const labReset = await page.evaluate(() => ({
+      value: document.querySelector<HTMLInputElement>('#lab-threshold')?.value ?? '',
+      status: document.querySelector('#lab-status')?.textContent ?? '',
+      announce: document.querySelector('#lab-announce')?.textContent ?? '',
+      snapDisabled: document.querySelector<HTMLButtonElement>('#lab-snap')?.disabled ?? false,
+    }));
+    check('frontier lab: Reset lab returns to suggested 22, disables Snap, and announces it', labReset.value === '22' && labReset.status.includes('suggested setting for this priority') && labReset.announce.includes('Lab reset') && labReset.snapDisabled === true, JSON.stringify(labReset));
+    await page.locator('#lab-threshold').focus();
+    await page.keyboard.press('ArrowLeft');
+    const beforeSnap = await page.locator('#lab-threshold').inputValue();
     await page.getByRole('button', { name: 'Use suggested threshold' }).click();
     const snapped = await page.evaluate(() => ({
       value: document.querySelector<HTMLInputElement>('#lab-threshold')?.value,
       disabled: document.querySelector<HTMLButtonElement>('#lab-snap')?.disabled,
     }));
-    check('frontier slider: "Use suggested threshold" restores 22 and disables itself', snapped.value === '22' && snapped.disabled === true);
+    check('frontier slider: "Use suggested threshold" restores 22 and disables itself', beforeSnap === '21' && snapped.value === '22' && snapped.disabled === true, `${beforeSnap} → ${snapped.value}`);
 
     // Reset to verified point
     await page.locator('#verdict').scrollIntoViewIfNeeded();
@@ -517,7 +598,10 @@ try {
       cardWidth: document.querySelector<HTMLElement>('.dt-card')!.getBoundingClientRect().width,
       viewport: window.innerWidth,
       highlight: document.querySelector('.dt-shell')?.getAttribute('data-highlight'),
+      cardsRole: document.querySelector('.dt-cards')?.getAttribute('role'),
+      cardsLabel: document.querySelector('.dt-cards')?.getAttribute('aria-label') ?? '',
     }));
+    check('decision mobile: card list is a labeled group for assistive tech', mob.cardsRole === 'group' && mob.cardsLabel.length > 0, JSON.stringify({ role: mob.cardsRole, label: mob.cardsLabel }));
     check('decision mobile: stacked cards replace the wide table', mob.tableVisible === false && mob.cardsVisible === true);
     check('decision mobile: no horizontal scrolling', mob.overflow <= 1, `${mob.overflow}px`);
     check('decision mobile: highlighted card shows the fits tag', mob.highlight === 's6' && mob.s6TagDisplay !== 'none');
@@ -590,7 +674,8 @@ try {
       fig3Kicker: document.querySelector('#figure-3 .kicker')?.textContent ?? '',
       tablesWrapped: Array.from(document.querySelectorAll('#writeup table')).every((t) => t.parentElement?.classList.contains('table-scroll')),
       dims: ['k', 'R', 'history', 'cooling', 'altitude'].every((d) => document.querySelector('#writeup')?.textContent?.includes(d)),
-      openItems: (document.querySelector('#writeup')?.textContent?.match(/Open item:/g) ?? []).length,
+      notVerified: (document.querySelector('#writeup')?.textContent?.match(/Not verified here:/g) ?? []).length,
+      authoringTodo: /before submission|Open item:/i.test(document.querySelector('#writeup')?.textContent ?? ''),
       ai: document.querySelector('#writeup')?.textContent?.includes('AI-use disclosure') ?? false,
       formula: document.querySelector('#writeup pre')?.textContent ?? '',
     }));
@@ -599,7 +684,8 @@ try {
     check('rules: Figure 3 mounted inside the sensitivity section', ru.fig3 === true && ru.fig3Kicker.includes('Figure 3'));
     check('rules: every rendered markdown table is wrapped in a scroll region', ru.tablesWrapped === true);
     check('rules: oxygen-budget formula rendered', ru.formula.includes('dO/dt') && ru.formula.includes('O_sat'));
-    check('rules: sensitivity dimensions + 3 open items + AI disclosure present', ru.dims && ru.openItems === 3 && ru.ai, `openItems=${ru.openItems}`);
+    check('rules: sensitivity dimensions + 3 "Not verified here" limits + AI disclosure present', ru.dims && ru.notVerified === 3 && ru.ai, `notVerified=${ru.notVerified}`);
+    check('rules: no authoring to-dos ("before submission" / "Open item:") on the public write-up', ru.authoringTodo === false);
     // TOC link navigates to the section
     await rp.locator('#toc-list a').nth(6).click();
     await rp.waitForTimeout(600);
@@ -689,9 +775,9 @@ try {
       await ready(page, path);
       const text = await page.evaluate(() => document.body.innerText);
       const patterns: [RegExp, string][] = [
-        [/beats persistence/i, 'claims physics beats persistence'],
-        [/beats last night/i, 'claims physics beats last night'],
-        [/pond[- ]validated/i, 'claims pond validation'],
+        [/beats? persistence|outperforms? (the )?persistence|surpasses? (the )?persistence|better than (the )?persistence|lower error than (the )?persistence/i, 'claims physics beats persistence'],
+        [/beats? last night|outperforms? last night|better than last night|lower error than last night|last[\s-]night(?:'s)? minimum (is|was) beaten/i, 'claims physics beats last night\u2019s minimum'],
+        [/pond[- ]validated|validated (in|on) (real )?ponds|tested in (real )?ponds|pond[- ]proven/i, 'claims pond validation'],
         [/field[- ]validated/i, 'claims field validation'],
         [/95% confidence/i, 'unverified confidence level'],
         [/confidence interval of 95/i, 'unverified confidence level'],
@@ -700,9 +786,21 @@ try {
         [/\brevolutionary\b/i, 'generic hype'],
         [/\bseamless/i, 'generic hype'],
         [/\bleverage\b/i, 'filler'],
+        [/\b(clear winner|undisputed|unbeatable)\b/i, 'claims a universal winner'],
       ];
+      // A claim match is allowed only when a negation word sits in the same clause before it
+      // (for example "it does not beat last night's minimum" or "why persistence is hard to beat").
+      const negatedAt = (idx: number): boolean => {
+        const before = text.slice(Math.max(0, idx - 70), idx).split(/[.!?]\s+|\n/).pop() ?? '';
+        return /\b(not|never|no|nothing|without|cannot|avoid)\b|n't\b/i.test(before);
+      };
       for (const [re, why] of patterns) {
-        if (re.test(text)) bad.push(`${name}: ${why} (${re})`);
+        for (const m of text.matchAll(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'))) {
+          if (!negatedAt(m.index ?? 0)) {
+            bad.push(`${name}: ${why} (${re}) — …${text.slice(Math.max(0, (m.index ?? 0) - 40), (m.index ?? 0) + m[0].length + 40).replace(/\s+/g, ' ')}…`);
+            break;
+          }
+        }
       }
       // Every occurrence of 2025 must be a boundary statement (negated / not-used).
       const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => /\b2025\b/.test(s));

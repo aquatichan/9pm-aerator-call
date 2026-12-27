@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DECISION_ROWS, MISSING, RULES, RULE_ORDER, THREE_RULES } from '../src/data/rules.ts';
+import { DECISION_ROWS, MISSING, RULES, RULE_ORDER } from '../src/data/rules.ts';
 import { FACTS } from '../src/data/facts.ts';
 
 describe('decision table data', () => {
   it('has five rules and keeps the three error rules in the verified order', () => {
     expect(RULE_ORDER).toEqual(['physics', 'persistence', 'currentPractice', 's6', 'comparison']);
-    expect(THREE_RULES).toEqual(['physics', 'persistence', 'currentPractice']);
     expect(Object.keys(RULES)).toHaveLength(5);
   });
 
@@ -68,7 +67,7 @@ describe('decision table data', () => {
 
   it('pins the comparison rule label to the sourced wording and keeps its open questions visible', () => {
     expect(RULES.comparison.name).toBe('Comparison rule (project record)');
-    expect(RULES.comparison.definition.toLowerCase()).toContain('does not give its name or definition');
+    expect(RULES.comparison.definition.toLowerCase()).toContain('not recorded in this workspace');
     expect(RULES.comparison.evidenceNote).toContain('not in workspace');
   });
 

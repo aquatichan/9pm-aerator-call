@@ -8,8 +8,6 @@ export interface RuleProfile {
   id: RuleId;
   /** Card heading for the decision table. */
   name: string;
-  /** Short label used in tight chart rows. */
-  shortName: string;
   /** One-line role in the record. */
   role: string;
   predicts: string;
@@ -31,7 +29,6 @@ export const RULES: Record<RuleId, RuleProfile> = {
   physics: {
     id: 'physics',
     name: 'Physics model',
-    shortName: 'Physics model',
     role: 'Overnight oxygen-budget calculation',
     predicts: 'Dawn oxygen from an overnight oxygen budget.',
     definition:
@@ -53,7 +50,6 @@ export const RULES: Record<RuleId, RuleProfile> = {
   persistence: {
     id: 'persistence',
     name: 'Last night’s minimum',
-    shortName: 'Last night’s minimum',
     role: 'Persistence benchmark',
     predicts: 'Tonight’s low repeats last night’s minimum.',
     definition:
@@ -74,7 +70,6 @@ export const RULES: Record<RuleId, RuleProfile> = {
   currentPractice: {
     id: 'currentPractice',
     name: 'Two-point current practice',
-    shortName: 'Two-point practice',
     role: 'Existing-practice baseline',
     predicts: 'Existing practice, using two oxygen readings.',
     definition:
@@ -95,7 +90,6 @@ export const RULES: Record<RuleId, RuleProfile> = {
   s6: {
     id: 's6',
     name: 'S6 rule',
-    shortName: 'S6 rule',
     role: '7-night drop rule',
     predicts: '9pm value minus the 7-night average drop.',
     definition:
@@ -116,11 +110,10 @@ export const RULES: Record<RuleId, RuleProfile> = {
   comparison: {
     id: 'comparison',
     name: FACTS.comparisonRule.label,
-    shortName: 'Comparison rule',
     role: 'S6 false-alarm comparison in the project record',
     predicts: MISSING + '.',
     definition:
-      'The rule the project record compares with S6 on false alarms. The fact record does not give its name or definition; confirm before submission.',
+      'The rule the project record compares with S6 on false alarms. Its name, definition, and data needs are not recorded in this workspace.',
     mae: null,
     missed: null,
     falseAlarms: FACTS.falseAlarms.comparison,
@@ -146,7 +139,6 @@ export const RULE_ORDER: readonly RuleId[] = [
 ];
 
 /** The three rules from the central sentence (MAE comparison). */
-export const THREE_RULES: readonly RuleId[] = ['physics', 'persistence', 'currentPractice'];
 
 export interface CriterionRow {
   key: string;

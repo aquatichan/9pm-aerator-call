@@ -1,4 +1,3 @@
-import { FACTS } from '../data/facts.ts';
 import { NUM } from './derive.ts';
 import type { RuleId } from '../data/rules.ts';
 
@@ -61,14 +60,11 @@ export interface Verdict {
   cost: string;
   threshold: string;
   caveat: string;
-  /** Explanation of the demo-lab suggestion for this priority. */
-  demoNote: string;
 }
 
 const CAVEAT =
   `Counts cover ${NUM.testNights} unseen test nights at ${NUM.testSites} USGS monitoring sites (${NUM.year}) — rivers and lakes, not aquaculture ponds.`;
 
-const e = FACTS.evaluation;
 const n = NUM;
 
 /**
@@ -89,8 +85,6 @@ export function verdictFor(priority: PriorityId | null): Verdict {
         threshold:
           'Use S6 at the project-record threshold. The numeric cutoff is not in the workspace, so confirm it before field use.',
         caveat: CAVEAT,
-        demoNote:
-          'The lab below weighs a missed low-oxygen night 3× a false alarm and snaps the demo threshold to the lowest-cost setting.',
       };
     case 'false-alarms':
       return {
@@ -105,8 +99,6 @@ export function verdictFor(priority: PriorityId | null): Verdict {
         threshold:
           'No numeric threshold is recorded for this rule in the workspace. Confirm both counts before relying on this option.',
         caveat: CAVEAT,
-        demoNote:
-          'The lab below weighs a false alarm 3× a missed low-oxygen night. It shows what zero false alarms can cost in missed nights.',
       };
     case 'balance':
       return {
@@ -120,8 +112,6 @@ export function verdictFor(priority: PriorityId | null): Verdict {
         threshold:
           'S6 at the project-record threshold is the only verified balanced option; the numeric cutoff is not in the workspace.',
         caveat: CAVEAT,
-        demoNote:
-          'The lab below weighs missed nights and false alarms equally and snaps the demo threshold to the lowest-cost setting.',
       };
     case null:
     default:
@@ -137,8 +127,6 @@ export function verdictFor(priority: PriorityId | null): Verdict {
         threshold:
           'S6 at the project-record threshold; the numeric cutoff is not in the workspace.',
         caveat: CAVEAT,
-        demoNote:
-          'The lab below weighs missed nights and false alarms equally until you pick a priority.',
       };
   }
 }
@@ -148,6 +136,3 @@ export function parsePriorityParam(search: string): PriorityId | null {
   const value = new URLSearchParams(search).get('priority');
   return isPriorityId(value) ? value : null;
 }
-
-/** Short baseline sentence for charts and proof blocks. */
-export const SAMPLE_LABEL = `${n.testNights} test nights · ${n.testSites} unseen USGS sites · ${e.testYear}`;

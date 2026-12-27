@@ -64,10 +64,11 @@ describe('modeling write-up content', () => {
     expect(writeup).not.toMatch(/95%|99% confidence/i);
   });
 
-  it('flags the open item on the reported interval and the comparison rule', () => {
-    expect(writeup).toContain('Open item: confirm the interval’s definition before submission.');
-    expect(writeup).toContain('Open item: confirm this rule’s name and full counts from the project record before submission.');
-    expect(writeup).toContain('Open item: confirm parameter names against the source code before submission.');
+  it('states the limits on the reported interval, comparison rule and formula without authoring to-dos', () => {
+    expect(writeup).toContain('**Not verified here:** the interval’s confidence level and centering are not recorded in this workspace.');
+    expect(writeup).toContain('**Not verified here:** the rule’s name, definition, and missed-night count are not recorded in this workspace.');
+    expect(writeup).toContain('**Not verified here:** the parameter names and constants should be checked against the project code, which is not in this workspace.');
+    expect(writeup).not.toMatch(/before submission/i);
   });
 
   it('declares AI use and includes the no-2025 boundary', () => {

@@ -14,7 +14,6 @@ import type { PriorityId } from '../lib/priorities.ts';
 export interface ThresholdLab {
   setPriority(priority: PriorityId | null): void;
   reset(): void;
-  getThreshold(): number;
 }
 
 interface Cell {
@@ -233,6 +232,5 @@ export function initThresholdLab(
       threshold = suggestThreshold(priority);
       paint(true);
     },
-    getThreshold: () => threshold,
   };
 }

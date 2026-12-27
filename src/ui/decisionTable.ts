@@ -71,7 +71,7 @@ export function decisionTableHtml(): string {
         <tbody>${body}</tbody>
       </table>
     </div>
-    <div class="dt-cards" aria-label="Decision table as stacked rule cards">${cards}</div>
+    <div class="dt-cards" role="group" aria-label="Decision table as stacked rule cards">${cards}</div>
   </div>`;
 }
 

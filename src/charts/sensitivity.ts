@@ -49,7 +49,7 @@ export function sensitivityFigure(): FigureBlock {
   });
 
   parts.push(
-    T(40, 394, 'Named sensitivity dimensions: k · R · history · cooling · altitude. Add the source values; do not estimate them.', {
+    T(40, 394, 'Named sensitivity dimensions: k · R · history · cooling · altitude. Values are not recorded in this workspace; none are estimated.', {
       size: 11.5,
       fill: C.muted,
     }),
@@ -67,7 +67,7 @@ export function sensitivityFigure(): FigureBlock {
     svg: parts.join(''),
     svgNarrow: sensitivityNarrowSvg(),
     caption:
-      'The project record contains a sensitivity analysis over k, R, history, cooling and altitude (fact card). The actual table is absent from this workspace, so this figure plots no values. Copy the source values into this structure before submission; do not fill it with estimates.',
+      'The project record contains a sensitivity analysis over k, R, history, cooling and altitude (fact card). The actual table is absent from this workspace, so this figure plots no values. The structure is ready for the source values; none are estimated here.',
     table: {
       caption: 'Figure 3 data: sensitivity appendix structure (no values available)',
       head: ['Dimension', 'Values tested', 'Effect on MAE / missed nights / false alarms', 'Status'],

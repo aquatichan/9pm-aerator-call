@@ -153,7 +153,7 @@ describe('threshold lab', () => {
     slider.dispatchEvent(new Event('input', { bubbles: true }));
     mount.querySelector<HTMLButtonElement>('#lab-reset')!.click();
     expect(slider.value).toBe('22');
-    expect(lab.getThreshold()).toBe(22);
+    expect(mount.querySelector<HTMLButtonElement>('#lab-snap')!.disabled).toBe(true);
   });
 
   it('changes the suggested threshold when the priority changes', () => {

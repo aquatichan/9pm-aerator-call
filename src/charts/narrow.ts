@@ -180,7 +180,7 @@ export function sensitivityNarrowSvg(): string {
     parts.push(T(208, base - 2, 'Source table required', { size: 11.5, weight: 650, fill: C.cautionText }));
     parts.push(T(18, base + 20, 'Values tested: —   ·   Effect: —', { size: 12, fill: C.muted }));
   });
-  parts.push(T(18, 478, 'Add the source values; do not estimate them.', { size: 11.5, fill: C.muted, italic: true }));
+  parts.push(T(18, 478, 'Values not in workspace; none are estimated.', { size: 11.5, fill: C.muted, italic: true }));
   parts.push('</svg>');
   return parts.join('');
 }

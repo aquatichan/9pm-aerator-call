@@ -47,29 +47,3 @@ export function figureHtml(f: FigureBlock): string {
 export function mountFigure(target: Element | null, f: FigureBlock): void {
   if (target) target.innerHTML = figureHtml(f);
 }
-
-/** Render a bare data table (for pages that also show the table inline). */
-export function simpleTableHtml(
-  caption: string,
-  head: string[],
-  rows: string[][],
-  opts: { rowHeaders?: boolean; missingClass?: boolean } = {},
-): string {
-  const { rowHeaders = true, missingClass = true } = opts;
-  const th = head.map((h) => `<th scope="col">${esc(h)}</th>`).join('');
-  const body = rows
-    .map((r) => {
-      const cells = r
-        .map((c, i) => {
-          const cls = missingClass && c === 'Not in workspace' ? ' class="is-missing"' : '';
-          if (i === 0 && rowHeaders) return `<th scope="row">${esc(c)}</th>`;
-          return `<td${cls}>${esc(c)}</td>`;
-        })
-        .join('');
-      return `<tr>${cells}</tr>`;
-    })
-    .join('');
-  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(caption)}">
-    <table class="data-table"><caption>${esc(caption)}</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>
-  </div>`;
-}

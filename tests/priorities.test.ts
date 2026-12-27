@@ -54,7 +54,6 @@ describe('verdicts are built only from verified facts', () => {
     expect(v.cost).toContain('262');
     expect(v.cost.toLowerCase()).toContain('comparison rule in the project record');
     expect(v.threshold.toLowerCase()).toContain('not in the workspace');
-    expect(v.demoNote).toContain('3×');
   });
 
   it('points false-alarms-first to the comparison rule and flags the missing safety side', () => {

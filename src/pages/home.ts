@@ -59,6 +59,7 @@ if (curveMount) {
 
 const traceBtn = document.getElementById('trace-btn') as HTMLButtonElement | null;
 const traceStatus = document.getElementById('trace-status');
+const traceAnnounce = document.getElementById('trace-announce');
 if (traceBtn && traceStatus) {
   const DURATION = 5200;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -69,6 +70,10 @@ if (traceBtn && traceStatus) {
   let lastTs = 0;
 
   const hourAt = (p: number) => 21 + p * 9;
+  /** Announce sparingly (start, pause, finish) so screen readers are not flooded each frame. */
+  const announce = (msg: string) => {
+    if (traceAnnounce) traceAnnounce.textContent = msg;
+  };
 
   function paint(p: number): void {
     const hour = hourAt(p);
@@ -104,6 +109,7 @@ if (traceBtn && traceStatus) {
     paint(progress);
     if (progress >= 1) {
       stop();
+      announce(`${heroTraceReadout(hourAt(1))} · illustrative night. Trace finished.`);
       return;
     }
     raf = requestAnimationFrame(tick);
@@ -112,18 +118,26 @@ if (traceBtn && traceStatus) {
   traceBtn.addEventListener('click', () => {
     if (playing) {
       stop();
+      announce(`Paused at ${heroTraceReadout(hourAt(progress))} · illustrative night.`);
       return;
     }
     if (reduced.matches) {
       progress = 1;
       paint(1);
       label();
+      announce(`${heroTraceReadout(hourAt(1))} · illustrative night. Trace finished.`);
       return;
     }
+    const resuming = progress > 0;
     if (progress >= 1) progress = 0;
     playing = true;
     lastTs = 0;
     label();
+    announce(
+      resuming
+        ? `Continuing the illustrative night from ${heroTraceReadout(hourAt(progress))}.`
+        : 'Tracing the illustrative night from 9pm to 6am. Illustrative, not a USGS record.',
+    );
     raf = requestAnimationFrame(tick);
   });
 
