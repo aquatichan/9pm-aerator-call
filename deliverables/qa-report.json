@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-27T05:01:41.635Z",
-  "total": 365,
-  "passed": 365,
+  "ranAt": "2026-12-27T05:20:11.527Z",
+  "total": 380,
+  "passed": 380,
   "failed": 0,
   "results": [
     {
@@ -1673,6 +1673,18 @@
       "detail": "{\"top\":856.53125,\"bottom\":1181.828125}"
     },
     {
+      "group": "cold five-second test (home)",
+      "name": "mobile cold test: proof block fits above the 844px fold",
+      "status": "PASS",
+      "detail": "{\"proofBottom\":636,\"firstBottom\":763,\"secondTop\":771,\"secondBottom\":856}"
+    },
+    {
+      "group": "cold five-second test (home)",
+      "name": "mobile cold test: first priority option fits above the 844px fold",
+      "status": "PASS",
+      "detail": "{\"proofBottom\":636,\"firstBottom\":763,\"secondTop\":771,\"secondBottom\":856}"
+    },
+    {
       "group": "home interactions + trace + storage",
       "name": "home: clicking \"Avoid missed low nights\" checks it",
       "status": "PASS",
@@ -1716,9 +1728,15 @@
     },
     {
       "group": "home interactions + trace + storage",
-      "name": "home: trace starts and announces a time + reading",
+      "name": "home: trace live region exists with role=status and aria-live=polite",
       "status": "PASS",
-      "detail": "9:50 PM · 7.2 mg/L — above the example low-oxygen line · illustrative"
+      "detail": "{\"role\":\"status\",\"live\":\"polite\"}"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: trace starts and shows a time + reading",
+      "status": "PASS",
+      "detail": "10:01 PM · 7.1 mg/L — above the example low-oxygen line · illustrative"
     },
     {
       "group": "home interactions + trace + storage",
@@ -1728,9 +1746,39 @@
     },
     {
       "group": "home interactions + trace + storage",
+      "name": "home: live region announces the start only (not each frame)",
+      "status": "PASS",
+      "detail": "Tracing the illustrative night from 9pm to 6am. Illustrative, not a USGS record."
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: Pause freezes the night and offers Continue",
+      "status": "PASS",
+      "detail": "10:04 PM · 7.1 mg/L — above the example low-oxygen line · illustrative / Continue the night"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: live region announces the paused time and reading",
+      "status": "PASS",
+      "detail": "Paused at 10:04 PM · 7.1 mg/L — above the example low-oxygen line · illustrative night."
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: Continue resumes from the paused point",
+      "status": "PASS",
+      "detail": "Continuing the illustrative night from 10:04 PM · 7.1 mg/L — above the example low-oxygen line."
+    },
+    {
+      "group": "home interactions + trace + storage",
       "name": "home: trace finishes at 6:00 AM and offers Replay",
       "status": "PASS",
       "detail": "6:00 AM · 2.7 mg/L — below the example low-oxygen line · illustrative / Replay the night"
+    },
+    {
+      "group": "home interactions + trace + storage",
+      "name": "home: live region announces the finished trace",
+      "status": "PASS",
+      "detail": "6:00 AM · 2.7 mg/L — below the example low-oxygen line · illustrative night. Trace finished."
     },
     {
       "group": "home interactions + trace + storage",
@@ -1743,6 +1791,12 @@
       "name": "reduced motion: Play jumps straight to the final 6:00 AM state",
       "status": "PASS",
       "detail": "6:00 AM · 2.7 mg/L — below the example low-oxygen line · illustrative / Replay the night"
+    },
+    {
+      "group": "reduced motion + blocked storage fallbacks",
+      "name": "reduced motion: live region announces the finished trace",
+      "status": "PASS",
+      "detail": "6:00 AM · 2.7 mg/L — below the example low-oxygen line · illustrative night. Trace finished."
     },
     {
       "group": "reduced motion + blocked storage fallbacks",
@@ -1896,9 +1950,33 @@
     },
     {
       "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: ArrowRight steps to 1 with counts matching demoCounts(1)",
+      "status": "PASS",
+      "detail": "{\"value\":\"1\",\"out\":\"1\",\"missed\":\"0\",\"caught\":\"20\",\"falseAlarms\":\"48\",\"quiet\":\"32\",\"current\":\"1\"}"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: End jumps to 100 (20 missed, 0 caught, 0 false alarms, 80 quiet)",
+      "status": "PASS",
+      "detail": "{\"value\":\"100\",\"out\":\"100\",\"missed\":\"20\",\"caught\":\"0\",\"falseAlarms\":\"0\",\"quiet\":\"80\",\"current\":\"100\"}"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier slider: pointer click moves the threshold and all counts stay consistent",
+      "status": "PASS",
+      "detail": "{\"value\":\"23\",\"out\":\"23\",\"missed\":\"2\",\"caught\":\"18\",\"falseAlarms\":\"21\",\"quiet\":\"59\",\"current\":\"23\"}"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
+      "name": "frontier lab: Reset lab returns to suggested 22, disables Snap, and announces it",
+      "status": "PASS",
+      "detail": "{\"value\":\"22\",\"status\":\"Threshold 22: 1 of 20 demo low-oxygen nights missed, 22 of 80 demo safe nights flagged as false alarms. This is the suggested setting for this priority.\",\"announce\":\"Lab reset. 22 is the suggested demo threshold. Threshold 22: 1 of 20 demo low-oxygen nights missed, 22 of 80 demo safe nights flagged as false alarms.\",\"snapDisabled\":true}"
+    },
+    {
+      "group": "frontier: priorities, slider, reset, deep links, highlight",
       "name": "frontier slider: \"Use suggested threshold\" restores 22 and disables itself",
       "status": "PASS",
-      "detail": ""
+      "detail": "21 → 22"
     },
     {
       "group": "frontier: priorities, slider, reset, deep links, highlight",
@@ -2028,6 +2106,12 @@
     },
     {
       "group": "decision table: highlight, clear, responsive layout",
+      "name": "decision mobile: card list is a labeled group for assistive tech",
+      "status": "PASS",
+      "detail": "{\"role\":\"group\",\"label\":\"Decision table as stacked rule cards\"}"
+    },
+    {
+      "group": "decision table: highlight, clear, responsive layout",
       "name": "decision mobile: stacked cards replace the wide table",
       "status": "PASS",
       "detail": ""
@@ -2136,9 +2220,15 @@
     },
     {
       "group": "evidence figures + rules write-up",
-      "name": "rules: sensitivity dimensions + 3 open items + AI disclosure present",
+      "name": "rules: sensitivity dimensions + 3 \"Not verified here\" limits + AI disclosure present",
       "status": "PASS",
-      "detail": "openItems=3"
+      "detail": "notVerified=3"
+    },
+    {
+      "group": "evidence figures + rules write-up",
+      "name": "rules: no authoring to-dos (\"before submission\" / \"Open item:\") on the public write-up",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "group": "evidence figures + rules write-up",

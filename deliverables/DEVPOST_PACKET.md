@@ -13,9 +13,9 @@ Deadline: December 27, 2026, 11:00am (America/Chicago). Packet frozen the night 
 | **Project title** | The 9pm Aerator Call |
 | **Tagline (one line)** | A decision table for the 9pm call: run the aerator tonight? |
 | **Approx. 50-word pitch** | At 9pm, a pond manager decides whether to run an aerator overnight. The 9pm Aerator Call tests three oxygen rules on 6,387 unseen USGS test nights: the physics model cuts error 64% versus two-point current practice but loses 6.1% to last night's minimum. A decision table shows when each rule wins. |
-| **Live demo URL** | **BLOCKED — not deployed.** No hosting credentials or approval exist in the workspace. Static production build is ready in `dist/`; exact deploy steps are in §8. |
+| **Live demo URL** | **BLOCKED — not deployed.** No hosting credentials or approval exist in the workspace. Static production build is ready in `dist/`; exact deploy steps are in §7. |
 | **Repository URL** | **Not published.** Local path: `/Users/aaronqin/.config/freebuff-desktop/local-projects/21a584e8-bb4a-46f5-9525-41180d2c9c21` (local git repository; no remote). Publishing is Aaron's step. |
-| **Test count** | **74 unit tests** in 8 files (`npm test`, all passing) + **365 browser QA checks** (`npm run qa`, 0 failed; `deliverables/qa-report.json`). |
+| **Test count** | **74 unit tests** in 8 files (`npm test`, all passing) + **380 browser QA checks** (`npm run qa`, 0 failed; `deliverables/qa-report.json`). |
 | **Build result** | `npm run build` (`tsc --noEmit && vite build`) passes; static output in `dist/`. |
 | **Thumbnail filename** | `thumbnail-9pm-aerator-call.png` (1536×1024, 3:2; path `deliverables/thumbnail-9pm-aerator-call.png`) |
 | **GIF filename** | `frontier-threshold-slider.gif` (1000×766, 7.3 s loop; path `deliverables/gifs/frontier-threshold-slider.gif`) |
@@ -83,7 +83,7 @@ The losing comparison is the point. MAE alone crowns last night's minimum; the d
 - **The proof in five seconds:** the first desktop screen shows who the user is, the 64% result with its baseline, the denominator, the honest loss to persistence with its interval, the three-way priority choice, and the start of the verdict card. On mobile, the proof and the first priority option fit in the first 844px.
 - **Honesty as structure, not a disclaimer:** missing counts are UI states ("Not in workspace"), partial fits are named as partial, the losing comparison sits beside the winning one, and the reset button returns to the verified point.
 - **A real decision interaction:** the priority selector changes the verdict, the highlighted rule, the Figure 2 row, the decision-table column or card, and the lab suggestion — consistently across pages and deep links.
-- **Verification depth:** 74 unit tests pin the facts, derived arithmetic, verdict logic, threshold counts and tie-breaks, chart values, contrast ratios, and write-up structure; 365 browser checks drive every control at four viewports, including keyboard use, reduced motion, blocked storage, deep links, internal links, and a rendered-text claim scan; a claims audit checks every numeric token on the rendered pages and in the docs plus thumbnail transcription.
+- **Verification depth:** 74 unit tests pin the facts, derived arithmetic, verdict logic, threshold counts and tie-breaks, chart values, contrast ratios, and write-up structure; 380 browser checks drive every control at four viewports, including keyboard and pointer slider use, the trace live region, reduced motion, blocked storage, deep links, internal links, and a negation-aware rendered-text claim scan; a claims audit checks every numeric token on the rendered pages (visible text, titles, meta descriptions, SVG text, and every priority state), in the docs, and in the thumbnail transcription.
 - **Packet completeness:** 5 pages, 4 figures (SVG, phone SVG, 2× PNG, data appendix), 15 screenshots including mobile, a 7.3-second GIF, and a text-verified 1536×1024 thumbnail.
 
 ### What we learned
@@ -115,7 +115,7 @@ These are future steps, not current features.
 
 ### Sources and licenses
 
-- **USGS monitoring records.** Dissolved-oxygen records from 112 USGS monitoring sites (6,387 held-out test nights in 2024). **The exact dataset title, DOI, access date, and license are not in this workspace and must be added here before submission** (flag for Aaron; USGS information is generally public domain in the United States, but confirm the specific product's terms). No PSI dataset was used.
+- **USGS monitoring records.** Dissolved-oxygen records from 112 USGS monitoring sites (6,387 held-out test nights in 2024). The exact dataset title, DOI, access date, and license are not recorded in this workspace and must be confirmed from the project record before submission (see §12). USGS information is generally public domain in the United States; confirm the specific product's terms. No PSI dataset was used.
 - **Project record results.** The verified aggregate results and the rule/Held-out design come from the project record as supplied in the brief and locked in `FACT_CARD.md`.
 - **Typefaces.** Fraunces, Public Sans, and IBM Plex Mono are self-hosted through Fontsource under the SIL Open Font License 1.1.
 - **Open-source libraries and tools.** Vite (MIT), TypeScript (Apache-2.0), Vitest (MIT), marked (MIT), Playwright (Apache-2.0), happy-dom (MIT), Fontsource packages (MIT packaging; fonts OFL-1.1), ffmpeg (LGPL/GPL depending on build; tooling only, not distributed), Node.js (MIT). All charts are original hand-built SVG.
@@ -222,7 +222,7 @@ All screenshots are real captures of the production build (`dist/`) at 1440×900
 | --- | --- |
 | `npm run build` (`tsc --noEmit && vite build`) | **Pass** — static output in `dist/` |
 | `npm test` (Vitest, 8 files) | **74 tests passed, 0 failed** |
-| `npm run qa` (Playwright, 5 pages × 4 viewports + interactions) | **365 checks passed, 0 failed** (`deliverables/qa-report.json`) |
+| `npm run qa` (Playwright, 5 pages × 4 viewports + interactions) | **380 checks passed, 0 failed** (`deliverables/qa-report.json`) |
 | `npm run claims` | **Pass** (`deliverables/CLAIMS_AUDIT.md`) — 75 distinct numeric tokens on rendered pages, all allowed; every doc token allowed or listed with a reason; 0 un-negated forbidden phrases (negated explainer mentions listed); thumbnail text exact |
 | `npm run deliverables` | **21 files captured** (1 thumbnail, 4 figure PNGs, 15 screenshots, 1 GIF) after `npm run figures` (8 SVGs + JSON) |
 
@@ -265,7 +265,7 @@ Automated results: **`deliverables/CLAIMS_AUDIT.md`** (generated by `npm run cla
 
 ## 11. QA summary
 
-Eight passes are documented in `deliverables/QA_LOG.md`: cold five-second, every-element, state, responsive, keyboard/accessibility, number/claim, adversary, and packet. Machine-readable results are in `deliverables/qa-report.json` (365 checks). Visual QA was performed on the captured screenshots by the AI builder; **human review of the final packet, thumbnail, and screenshots by Aaron is still required** before submission.
+Eight passes are documented in `deliverables/QA_LOG.md`: cold five-second, every-element, state, responsive, keyboard/accessibility, number/claim, adversary, and packet. Machine-readable results are in `deliverables/qa-report.json` (380 checks). Visual QA was performed on the captured screenshots by the AI builder; **human review of the final packet, thumbnail, and screenshots by Aaron is still required** before submission.
 
 ---
 
@@ -286,7 +286,7 @@ Eight passes are documented in `deliverables/QA_LOG.md`: cold five-second, every
 ## 13. Submission checklist (Aaron's steps)
 
 1. [ ] Resolve the open items in §12 that can be resolved from the project record (at minimum: comparison rule, USGS citation).
-2. [ ] `npm install && npm test && npm run build && npm run qa && npm run claims` — confirm 74 tests, 365 QA checks, and the claims audit pass.
+2. [ ] `npm install && npm test && npm run build && npm run qa && npm run claims` — confirm 74 tests, 380 QA checks, and the claims audit pass.
 3. [ ] `npm run figures && npm run deliverables` if any fact changed (requires ffmpeg); re-check the thumbnail and the 15 screenshots.
 4. [ ] Deploy `dist/` to a static host and verify the live URL (see §7).
 5. [ ] Review the thumbnail `deliverables/thumbnail-9pm-aerator-call.png` and screenshots in `deliverables/screenshots/` visually.

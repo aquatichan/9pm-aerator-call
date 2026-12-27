@@ -72,7 +72,6 @@ scripts/
   deliverables.ts            Screenshots, figure PNGs, GIF, thumbnail
   qa.ts                      Browser QA harness
   claims-audit.ts            Number and claim audit
-  shot.ts                    Quick dev screenshots to qa-tmp/ (not part of the packet)
   lib/preview.ts             Starts `vite preview` on a QA port
 deliverables/
   DEVPOST_PACKET.md          Complete submission packet (paste-ready fields + long description)
